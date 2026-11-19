@@ -1,3 +1,0 @@
-[positional-arguments]
-release +ARGS:
-    nu scripts/release.nu "$@"
