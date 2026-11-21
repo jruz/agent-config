@@ -1,6 +1,11 @@
 # rules
 
 - be concise. avoid long explanations.
+- Lead with the rule or next action.
+- Give each sentence one main point.
+- Split instructions the reader can follow independently.
+- Name familiar tools and methods without explaining how they work.
+- Before saving or sending text, cut what the intended reader already knows.
 - don't ask questions you can answer yourself. research first, ask only when stuck.
 - don't ask the user to run commands, run them yourself
 - when asking the user to make decisions, present one point at a time. wait for feedback, apply it, then proceed to the next
