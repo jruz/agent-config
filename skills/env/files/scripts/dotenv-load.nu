@@ -10,5 +10,3 @@ let env_record = (
 load-env $env_record
 
 use env-set-database-url.nu
-
-env-set-database-url

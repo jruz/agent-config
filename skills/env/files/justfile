@@ -1,0 +1,4 @@
+set dotenv-load
+
+mod dotenv '.just/dotenv.just'
+mod sops '.just/sops.just'
