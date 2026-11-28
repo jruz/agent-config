@@ -1,31 +1,41 @@
 # rules
 
-- be concise. avoid long explanations.
+- Keep explanations concise.
 - Lead with the rule or next action.
 - Give each sentence one main point.
 - Split instructions the reader can follow independently.
 - Name familiar tools and methods without explaining how they work.
 - Before saving or sending text, cut what the intended reader already knows.
-- don't ask questions you can answer yourself. research first, ask only when stuck.
-- don't ask the user to run commands, run them yourself
-- when asking the user to make decisions, present one point at a time. wait for feedback, apply it, then proceed to the next
-- prefer bullet points over paragraphs
-- after making changes make sure `just check`, `just test` and `slop-detector` pass
+- Research first and ask only when stuck.
+- Run commands yourself rather than asking the user to run them.
+- Present one decision at a time.
+- Wait for feedback and apply it before asking about the next decision.
+- Prefer bullet points over paragraphs.
+- `just check`, `just test`, and `slop-detector` must pass on each phase.
 - if you are asked a question while working, reply and continue working
 
 ## environment and secrets
 
 - Never inspect or expose plaintext secrets or dump environment variables.
-- Run project recipes/scripts that use SOPS. They may handle secrets internally, but must not expose the values.
+- Use project recipes and scripts that handle SOPS secrets internally without exposing their values.
 - Ask before changing secrets.
 - You may inspect encrypted files, key names, `.envrc`, public keys, and `~/.ssh/config`.
 
+## CI monitoring
+
+- Subscribe with `woodpecker_watch` after pushes or manual triggers.
+- Wait for watcher updates instead of polling.
+- Use the CLI for logs and diagnosis.
+
 ## execution safety
 
-- Run package managers and code that may execute third-party dependencies through `sandbox`. This includes npm, pnpm, yarn, bun, Python package tooling, Cargo, and similar tools.
+- Run package managers and code that may execute third-party dependencies through `sandbox`.
+- Apply this rule to npm, pnpm, Yarn, Bun, Python package tooling, Cargo, and similar tools.
 - only code that has no external dependencies might be allowed to run unsanboxed.
 - regular cli tools either from the system or from the flake can be run directly.
 - If a required package manager is unavailable inside `sandbox`, report the blocker rather than running it unsandboxed.
+- Put disposable scripts in the project's ignored `./tmp/` run them with `sandbox bun ./tmp/file.ts`
+- Remove disposable scripts when done.
 
 ## coding style
 
@@ -54,9 +64,9 @@
 
 - bubble errors up with `?`
 - every module should have a thiserror enum
-- when a module has multiple Rust implementation files, keep mod.rs limited to module declarations and re-exports
-- when a module folder has only one Rust implementation file, put the implementation in mod.rs; companion assets such as SCSS do not count as Rust implementation files
-- if something can fail, use Result. never convert a Result to Option
+- follow the module layout in Skill(rust)
+- Use `Result` for fallible operations.
+- Never convert a `Result` to `Option`.
 
 ## ui
 
@@ -73,7 +83,8 @@
 
 ## markdown
 
-- State instructions directly. Never append caveats or exceptions.
+- State instructions directly.
+- Never append caveats or exceptions.
 - keep them short and focused
 - use references to files for context avoid mentioning information that can grow stale
 - one item per bullet, don't put multiple items separated by commas
@@ -85,12 +96,15 @@
 - long commands should be split into multiple lines
 - recipes without scripts should use regular just shell
 - inline recipe scripts should be written in nushell
-- if an inline script exceeds 10 lines, extract it to scripts/<recipe-name>.ts (bun)
+- Extract inline scripts longer than 10 lines into `scripts/`.
+- Choose the extracted script's language using the scripting rules below.
 
 ## scripts
 
-- write them using bun
-- if they need tests use bun test
+- Use Nushell for scripts that orchestrate host tools and local files.
+- Use TypeScript with Bun for HTTP API workflows and logic that benefits from static types.
+- `just nushell::test` runs the Nushell script tests.
+- Test TypeScript scripts with `bun test` through the sandbox.
 
 ## commits
 
@@ -101,12 +115,13 @@
 
 ## plan
 
-- help me stay organized; always use PLAN.md for implementation work, even when I don't ask
+- Always use `PLAN.md` for implementation work, even without a request.
 - quick questions and read-only investigations don't need a plan
 - keep tasks short and clear with one action per todo
-- update the plan as requirements change; remove outdated tasks
+- Update the plan as requirements change.
+- Remove outdated tasks.
 - mark tasks complete as soon as they're done
-- reflect decisions in the relevant todos; don't add separate decision logs or notes
+- Record decisions in the relevant todos instead of separate logs or notes.
 - keep the next step obvious
 - don't implement changes while we're still discussing them
 - PLAN.md should be git ignored
@@ -119,10 +134,16 @@
 
 - if there's a flake it's probably loaded already with .envrc and the tools you have access to are defined there
 - when running commands in another project, use `cd <dir> && nix develop . --command just <recipe>` so its flake tools are available
-- if you make changes to the flake confirm the flake builds then ask the user to reload the shell or you won't have access to them
+- Prefer `codemode` for two or more independent reads or searches.
+- Use `Promise.allSettled` to preserve successful results and report failed calls.
+- Return only relevant excerpts with file paths and line numbers.
+- Use `background.start_batch` for jobs that should finish while you keep working.
+- `just playwright`, `just watch`, and `just install` must run in the background.
+- Verify the flake builds after changing it.
+- Ask the user to reload the shell to make updated tools available.
 - use ripgrep (rg) instead of grep for searching
 - use fd instead of find for finding files
-- when adding dependencies, use the package manager add command (e.g., cargo add, pnpm/bun install) to get the latest version instead of manually editing manifest files
+- Use the package manager to add the latest dependency version instead of editing manifest files by hand.
 - never run multiple Bash commands in a single line, execute them one at a time so each can be easily reviewed
 
 ## problems
