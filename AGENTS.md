@@ -14,7 +14,7 @@ This repository is the source of truth for shared Pi, Claude Code, and Codex con
 
 - `pi/settings.json` — global settings, favorite models, and the selected theme
 - `pi/keybindings.json` — global keybindings
-- `pi/themes/agent-config-dark.json` — global Pi theme
+- `pi/themes/` — global themes, linked as `~/.pi/agent/themes`
 - `pi/prompts/` — global prompts
 - `~/dev/projects/pi-extensions` — global extensions, explicitly listed in `pi/settings.json`
 - `just link-pi` — link Pi configuration and shared hooks
@@ -38,13 +38,12 @@ This repository is the source of truth for shared Pi, Claude Code, and Codex con
 
 ## Testing
 
-- Tests use `bun test`; test files use `.test.ts` and import from `bun:test`.
-- Run tests with `just test`.
+- `just test` runs the full suite, including `bun test`.
+- Bun test files use `.test.ts` and import from `bun:test`.
 
 ## Recipes
 
 - `just setup` — install dependencies
-- `just test` — run the full test suite
 - `just check` — run checks
 - `just fix` — format and fix files
 - `just link` — link all agent configuration
