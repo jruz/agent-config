@@ -1,5 +1,4 @@
 #!/usr/bin/env -S nu --stdin
-# vim: ft=nu
 
 def main [action: string]: any -> string {
     let name = (

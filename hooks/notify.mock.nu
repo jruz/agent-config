@@ -1,4 +1,7 @@
 #!/usr/bin/env -S nu --stdin
+
+use std/log
+
 # Record external command calls for hook tests.
 def --wrapped main [
     ...args: string # Command arguments to record.
@@ -19,7 +22,16 @@ def --wrapped main [
             }
             $result | to json --raw | print
         }
-        'terminal-notifier' => (print 'notification output')
+        ',notify' => {
+            if 'HOOK_TEST_HTTP_STATUS' in $env {
+                {http_status: ($env.HOOK_TEST_HTTP_STATUS | into int)} | to json --raw | print
+                exit 22
+            }
+            if 'HOOK_TEST_DELIVERY_EXIT' in $env {
+                log error --format '%MSG%' 'synthetic notify transport error'
+                exit ($env.HOOK_TEST_DELIVERY_EXIT | into int)
+            }
+        }
         _ => null
     }
     let code = $env | get --optional $"HOOK_TEST_($command | str upcase | str replace --all '-' '_')_EXIT"

@@ -14,49 +14,34 @@ def pane-focused []: nothing -> bool {
     $clients | focused-client $env.TMUX_PANE
 }
 
-def notify-ntfy [title: string, message: string]: nothing -> record {
-    let url = $"https://ntfy.sh/($env.NTFY_CHANNEL_DESKTOP)"
-    let response = (http post
-        --full
-        --allow-errors
-        --headers {Title: $title}
-        --max-time 10sec
-        $url
-        $message)
-    if $response.status < 400 { return {status: success} }
-    let reason = if $response.status == 429 {
+def http-warning [status: int]: nothing -> record {
+    let reason = if $status == 429 {
         'ntfy rate limit reached (HTTP 429).'
     } else {
-        $"ntfy rejected the notification \(HTTP ($response.status)\)."
+        $"ntfy rejected the notification \(HTTP ($status)\)."
     }
     {
         status: warning
         reason: $reason
-        diagnostics: $"provider=ntfy http_status=($response.status)"
+        diagnostics: $"provider=ntfy http_status=($status)"
     }
 }
 
-def notify-macos [title: string, message: string]: nothing -> record {
-    let output = (^terminal-notifier
-        -title $title
-        -message $message
-        -sound default)
-    if ($output | is-not-empty) { log info $output }
-    {status: success}
-}
-
-# Notify that an agent stopped unless its tmux pane is focused
+# Notify that an agent stopped, except in Herdr or a focused tmux pane
 def main []: nothing -> string {
-    if (pane-focused) { return ({status: success} | to json --raw) }
+    if ('HC_TERMINAL_ID' in $env) or (pane-focused) {
+        return ({status: skipped} | to json --raw)
+    }
     let title = pwd | path basename
     let message = $"@(sys host | get hostname)"
-    let result = match $nu.os-info.name {
-        'linux' => (notify-ntfy $title $message)
-        'macos' => (notify-macos $title $message)
-        $platform => {
-            log error $"unsupported notification platform: ($platform)"
-            exit 1
+    let result = (^,notify desktop --title $title --message $message --json-errors | complete)
+    let notification = match $result.exit_code {
+        0 => { {status: success} }
+        22 => (http-warning ($result.stdout | from json | get http_status))
+        _ => {
+            log error --format '%MSG%' ($result.stderr | str trim --right --char "\n")
+            exit $result.exit_code
         }
     }
-    $result | to json --raw
+    $notification | to json --raw
 }
