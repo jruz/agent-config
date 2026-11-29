@@ -11,10 +11,10 @@ For project setup follow [SETUP.md](SETUP.md).
 
 ## Workflow Examples
 
-| Project type      | Skill                          |
-| ----------------- | ------------------------------ |
-| Web apps on Nomad | [nomad](../nomad/SKILL.md)     |
-| Rust CLI releases | [release](../release/SKILL.md) |
+| Project type      | Skill                                              |
+| ----------------- | -------------------------------------------------- |
+| Web apps on Nomad | [nomad](../nomad/SKILL.md)                         |
+| Rust CLI releases | [template-rs](https://github.com/jruz/template-rs) |
 
 ## Subscribe to CI Status Updates
 
@@ -32,10 +32,12 @@ When the Woodpecker watch tools are available, use them after pushing to monitor
 | `{ repo: "owner/repo", commit: "<full SHA>" }` | Watch push and tag pipelines for a commit        |
 | `{ repo: "owner/repo", branch: "feature" }`    | Watch an exact branch, excluding branchless tags |
 
-- Assume CI access is already configured. Use the tools directly; do not inspect environment variables or search for credentials.
-- Provide exactly one `branch` or `commit`. Get the full lowercase 40-character SHA with `git rev-parse HEAD` after pushing.
-- Prefer commit watches for release workflows: tag pipelines can have an empty branch.
-- Push success does not imply release success; keep watching until the release pipeline finishes.
+- Assume CI access is already configured and use the tools directly.
+- Do not inspect environment variables or search for credentials.
+- Provide exactly one `branch` or `commit`.
+- Get the full lowercase 40-character SHA with `git rev-parse HEAD` after pushing.
+- Prefer commit watches for release workflows because tag pipelines can have an empty branch.
+- Keep watching after a successful push until the release pipeline finishes.
 - Unwatch once the expected pipelines have finished.
 
 ## Common Commands
@@ -123,7 +125,8 @@ Declarative repo settings via `woodpecker-settings.yaml`.
 ### Secrets
 
 - Copy encrypted values between projects as they are.
-- The agent SHALL NOT set new secrets directly. For a secret not in the settings files, ask the user to run `woodpecker-settings secrets set <NAME>`.
+- The agent SHALL NOT set new secrets directly.
+- For a secret not in the settings files, ask the user to run `woodpecker-settings secrets set <NAME>`.
 
 ## Key Rules
 

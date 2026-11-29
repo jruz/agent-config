@@ -2,7 +2,7 @@
 
 Copy [files/.woodpecker/](files/.woodpecker/) into the repository root.
 
-For deployment or release pipelines, use the [nomad](../nomad/SETUP.md) or [release](../release/SKILL.md) skill instead.
+For deployment pipelines, follow [Nomad setup](../nomad/SETUP.md). For Rust CLI releases, sync from [template-rs](https://github.com/jruz/template-rs) using the [template skill](../template/SKILL.md).
 
 ## Repo Settings
 
@@ -22,8 +22,5 @@ Require the relevant `ci/woodpecker/pr/*` checks through the [github skill](../g
 
 ## Linting
 
-THE project SHALL add `unstable.woodpecker-cli` to the flake devshell packages, with `unstable = import nixpkgs-unstable { inherit system; };`.
-
-THE project SHALL lint woodpecker config using `woodpecker-cli lint`.
-
-THE linter recipe SHALL be set up according to the checks skill.
+- `just tools::check` validates workflows using the [tools](../tools/SKILL.md) skill.
+- Keep `woodpecker-cli` in the shared `.tools` shell, not in the root flake.
