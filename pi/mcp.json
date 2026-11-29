@@ -3,6 +3,10 @@
     "exa": {
       "url": "https://mcp.exa.ai/mcp?login",
       "exposure": "deferred",
+      "toolExposure": {
+        "web_search_exa": "direct",
+        "web_fetch_exa": "direct"
+      },
       "description": "Search the web and read pages with Exa"
     }
   }
