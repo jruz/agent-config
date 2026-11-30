@@ -9,10 +9,6 @@
     "skills/nextjs/next.config.ts",
     "skills/playwright/playwright.config.ts",
     "skills/playwright/fixtures.ts",
-    "skills/typescript/skill-check/main.ts!",
-    "skills/typescript/skill-check/report.ts!",
-    "skills/typescript/skill-pull/main.ts!",
-    "skills/typescript/files/.oxlint/plugin.ts!"
   ],
   "project": ["**/*.ts!", ".oxlint/**/*.ts"],
   "ignoreFiles": ["scripts/lib/output.ts", "scripts/lib/table*.ts"],

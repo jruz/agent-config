@@ -84,7 +84,9 @@ THE system SHALL use arrow functions for callbacks.
 
 THE system SHALL NOT use `for` or `while` loops.
 
-WHERE iteration is needed THE system SHALL use `forEach`, `map`, `reduce`, `filter`, or other functional array methods.
+WHERE iteration is needed THE system SHALL use `forEach`, `map`, `filter`, `find`.
+
+WHERE iteration needs an accumulator THE system SHALL model the state transition explicitly rather than use `reduce` or `reduceRight`.
 
 ## Type Definitions
 
@@ -197,9 +199,9 @@ button.addEventListener("click", handleClick);
 
 WHERE code runs in the browser THE system SHALL NOT log to the console.
 
-WHERE scripts report diagnostics THE system SHALL use [scripts/lib/log.ts](files/scripts/lib/log.ts), which writes every level to stderr.
+WHERE scripts report diagnostics THE system SHALL use [scripts/lib/log.ts](https://github.com/jruz/template-ts/blob/main/scripts/lib/log.ts), which writes every level to stderr.
 
-WHERE scripts return user-facing output THE system SHALL use [scripts/lib/output.ts](files/scripts/lib/output.ts): `text`, `json`, or `table` write to stdout. Its companions are [table.ts](files/scripts/lib/table.ts) and [table.types.ts](files/scripts/lib/table.types.ts). The formatter measures visible widths with `Bun.stringWidth` so Unicode and ANSI-colored cells align.
+WHERE scripts return user-facing output THE system SHALL use [scripts/lib/output.ts](https://github.com/jruz/template-ts/blob/main/scripts/lib/output.ts): `text`, `json`, or `table` write to stdout. Its companions are [table.ts](https://github.com/jruz/template-ts/blob/main/scripts/lib/table.ts) and [table.types.ts](https://github.com/jruz/template-ts/blob/main/scripts/lib/table.types.ts). The formatter measures visible widths with `Bun.stringWidth` so Unicode and ANSI-colored cells align.
 
 THE system SHALL NOT use `||` or `??` operators to silently provide default values that mask null/undefined errors.
 
