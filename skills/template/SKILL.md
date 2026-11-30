@@ -1,6 +1,6 @@
 ---
 name: template
-description: Sync a repository with its template using template-sync. Use when initializing from template-rs or template-ts, checking template drift, pulling synced files, or resolving REVIEW diffs.
+description: Create and sync repositories with template-sync. Use when creating Rust or TypeScript projects, checking template drift, pulling synced files, or resolving REVIEW diffs.
 ---
 
 # Template Sync
@@ -33,9 +33,15 @@ The template's `template.json` assigns synced paths to these modes:
 - Entries the template stops defining are removed.
 - `[package]` and `[dependencies]` are yours.
 
+### .oxlintrc.json
+
+- The TypeScript template installs its shared base config.
+- Keep project lint plugins and rules in `.oxlintrc.json`.
+
 ### justfile
 
 - Template recipes get the template's changes.
+- Missing managed recipes are restored even when the template hasn't changed.
 - Recipes you added yourself are kept.
 - Lines you added inside template recipes are kept.
 - When your edit and the template's edit collide, `pull` stops without changing anything.
@@ -43,8 +49,10 @@ The template's `template.json` assigns synced paths to these modes:
 
 ### github-settings.json
 
-- `branch_protection`, `actions`, `security`, and `labels` are replaced by the template.
+- `branch_protection`, `actions`, `security`, and `labels` come from the template.
+- Private repositories keep `"branch_protection": null` when already configured.
 - `settings` gets the template's values, except `description`, `private`, and `is_template`.
+- Private repositories without branch protection keep their `allow_auto_merge` setting.
 
 ### woodpecker-settings.yaml
 
@@ -78,7 +86,7 @@ To manage a synced file manually, add its path to the project's `review` array i
 1. Run `template-sync check` to see pending changes.
 2. Inspect `REVIEW` diffs and apply relevant changes manually.
 3. Run `template-sync pull --dry-run` to preview automatic changes.
-4. Run `template-sync pull` to apply automatic changes and advance the recorded revision.
+4. Run `template-sync pull`.
 5. Run `template-sync check` and confirm `in sync`.
 
 | Command                        | Review-file comparison                                   |
@@ -97,57 +105,45 @@ To manage a synced file manually, add its path to the project's `review` array i
 - After pulling changes to `woodpecker-settings.yaml`, run `woodpecker-settings plan` and review the changes before running `woodpecker-settings apply`.
 - Run the corresponding plan command again to confirm no drift.
 
-## Missing GitHub settings
+## Existing repositories
 
-- Run `github-settings pull` to create a missing `github-settings.json` from the repository's live settings.
-- Commit `github-settings.json` before running `template-sync pull`.
-- Run `template-sync pull` to merge the template's shared policy while preserving repository identity.
+1. Follow the [GitHub migration guide](../github/migration.md) for Codeberg repositories moving to GitHub.
+2. Run `template-sync init` from the repository root.
+3. Run `github-settings pull` if `github-settings.json` is missing.
+4. If `woodpecker-settings.yaml` is missing:
+   1. Follow the [Woodpecker activation steps](../woodpecker/SKILL.md#activating-a-repo).
+   2. Run `woodpecker-settings init`.
+5. Commit the settings files.
+6. Follow the [sync workflow](#sync-workflow).
 
 ## New projects
 
-| Language   | TEMPLATE      | Repository                                              |
-| ---------- | ------------- | ------------------------------------------------------- |
-| Rust       | `template-rs` | [jruz/template-rs](https://github.com/jruz/template-rs) |
-| TypeScript | `template-ts` | [jruz/template-ts](https://github.com/jruz/template-ts) |
+| Language   | Repository                                              |
+| ---------- | ------------------------------------------------------- |
+| Rust       | [jruz/template-rs](https://github.com/jruz/template-rs) |
+| TypeScript | [jruz/template-ts](https://github.com/jruz/template-ts) |
 
-### Inputs
+Run `template-sync new PROJECT` from the parent directory. The wizard prompts for missing options and previews GitHub and Woodpecker settings before applying them.
 
-Confirm these with the user before creating anything:
+For automation, pass every option and approve the changes:
 
-- `PROJECT`: the repository name
-- Description
-- Topics
-- Visibility: public or private
+```sh
+template-sync new PROJECT --owner jruz --template rust --visibility private \
+  --description 'Project description' --topics cli,rust --non-interactive --yes
+```
 
-When the project rewrites an existing one, propose the description, README tagline, and topics from that project's README and manifest.
-
-### Steps
-
-1. Create the repository with `gh repo create jruz/PROJECT --template jruz/TEMPLATE --public`. Use `--private` for private projects.
-2. Clone it with `git clone git@github.com:jruz/PROJECT.git`. Clone into `.` when the current directory is the empty project directory.
-3. Run `template-sync init` in the project directory.
-4. Run `direnv allow`.
-5. Run `just setup` to install the git hooks.
-6. Find template names with `rg --hidden --glob '!.git' --glob '!*.lock' --glob '!template-sync.json' TEMPLATE`.
-7. Replace every match with `PROJECT`.
-8. Replace the template description in `github-settings.json`.
-9. Replace the template description in the CLI `about` text in `src/main.rs` or the `description` in `package.json`.
-10. Replace the README title and tagline.
-11. Replace the project summary on the first line of `AGENTS.md`.
-12. Set `is_template` to `false` in `github-settings.json`.
-13. Replace the `template` topic in `github-settings.json` with the project topics.
-14. Set `private` in `github-settings.json` to match the visibility.
-15. For private projects, set `branch_protection` to `null` and add `github-settings.json` to the `review` array in `template-sync.json`. GitHub returns 403 for branch protection on private repositories.
-16. Delete `release.json`. The first release generates it, and `release.nu publish` skips a version that `release.json` already records.
-17. Run `just fix`.
-18. Run `just check`, `just test`, and `slop-detector all`.
-19. Run `github-settings plan`, review it, then `github-settings push`.
-20. Confirm a second `github-settings plan` reports no drift.
-21. Run `woodpecker-cli repo sync` and note the `forgeRemoteID` of `jruz/PROJECT`.
-22. Run `woodpecker-cli repo add <forgeRemoteID>`.
-23. Run `woodpecker-settings plan`, then `woodpecker-settings apply`. The template's encrypted secrets work unchanged.
-24. Confirm a second `woodpecker-settings plan` reports no changes.
-25. Stage all changes and run `git reset --soft` to the template's initial commit.
-26. Run `git commit --amend --reset-author` with the title `[tool] Project: Initialize from TEMPLATE`.
-27. Force-push to `main`. CI publishes the template's starting version `0.0.1`.
-28. Confirm the pipeline in `woodpecker-cli pipeline ls jruz/PROJECT --limit 1` succeeds.
+- Authenticate `gh`, SSH, `github-settings`, `woodpecker-cli`, and `woodpecker-settings` first.
+- Install `nix` to format the generated files with `nixpkgs#oxfmt`.
+- Pass `--description ''` or `--topics ''` to leave those fields empty.
+- Private repositories start without GitHub branch protection or auto-merge so they work on GitHub Free.
+- Install `direnv` before creating a project.
+- `just setup` enables Git hooks in the Rust checkout.
+- `just setup` approves `.envrc` in both templates.
+- `just setup` runs in the TypeScript checkout’s Nix shell.
+- TypeScript setup needs Nix and Docker to install dependencies through sandboxed `pnpm`.
+- Woodpecker is always activated before the first project push.
+- The command commits and pushes the generated project to the default branch.
+- Release secrets are not copied or provisioned.
+- Changes to visibility or secrets make Woodpecker settings review-only during sync.
+- If provisioning stops, inspect the remote and local checkout before finishing setup.
+- The command does not delete partial repositories.
