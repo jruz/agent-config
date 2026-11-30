@@ -137,7 +137,10 @@
 - Prefer `codemode` for two or more independent reads or searches.
 - Use `Promise.allSettled` to preserve successful results and report failed calls.
 - Return only relevant excerpts with file paths and line numbers.
-- Use `background.start_batch` for jobs that should finish while you keep working.
+- Use `background.start_batch` for independent finite jobs.
+- Set `notify_on_exit: true` for single finite background jobs.
+- Wait for completion notifications before checking background job results.
+- Never poll background jobs for status.
 - `just playwright`, `just watch`, and `just install` must run in the background.
 - Verify the flake builds after changing it.
 - Ask the user to reload the shell to make updated tools available.
