@@ -1,0 +1,28 @@
+mod ts '.just/ts.just'
+mod bun '.just/bun.just'
+mod next '.just/next.just'
+
+setup:
+    just git-install-hooks
+    just ts::install
+
+git-install-hooks:
+    chmod +x .githooks/pre-push
+    git config core.hooksPath .githooks
+
+run:
+    just next::dev
+
+build:
+    just next::build
+
+check:
+    just ts::check
+
+fix:
+    just ts::fix
+
+test:
+    just ts::test
+    just next::test
+    just bun::test

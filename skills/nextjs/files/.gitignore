@@ -1,0 +1,10 @@
+node_modules/
+.direnv/
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+playwright-report/
+test-results/
+/tmp/*
+!/tmp/.gitkeep
+.env

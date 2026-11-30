@@ -1,0 +1,37 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "knip-check": "knip",
+    "knip-production-check": "knip --production",
+    "oxfmt-check": "oxfmt --check",
+    "oxlint-check": "oxlint --config .oxlintrc.json --deny-warnings --report-unused-disable-directives-severity error .",
+    "tsc-check": "next typegen && tsc"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.4.6",
+    "@oxlint/plugins": "1.89.0",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/bun": "1.4.4",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "knip": "6.45.1",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.89.0",
+    "oxlint-tsgolint": "7.0.2005",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  },
+  "engines": {
+    "bun": "1.4.4",
+    "node": "26.13.1",
+    "pnpm": "12.20.0"
+  }
+}
