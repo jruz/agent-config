@@ -5,7 +5,7 @@ description: Sandbox untrusted package managers with Docker. Use when adding bun
 
 # Sandbox
 
-Projects get `scripts/sandbox.nu` and [flake.nix](files/flake.nix) through the [TypeScript setup](../typescript/SETUP.md).
+TypeScript projects get the sandbox wrapper and development shell from [template-ts](https://github.com/jruz/template-ts) through the [template skill](../template/SKILL.md).
 
 Docker is the only supported method. Migrate projects that still use Bubblewrap to the Docker wrapper.
 

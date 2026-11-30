@@ -1,1 +1,1 @@
-../../../../typescript/files/scripts/lib/log.ts
+../../../../../scripts/lib/log.ts

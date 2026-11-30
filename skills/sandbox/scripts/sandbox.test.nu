@@ -1,7 +1,7 @@
 use std/assert
 const WRAPPER = path self | path dirname | path join ../files/scripts/sandbox.nu
 const DOCKER = path self | path dirname | path join sandbox.mock.nu
-const READY = {cached: true, fail: none, code: 0}
+const READY = {cached: true, fail: none, code: 0, env: {}}
 const ENGINES = {bun: '1.2.3', node: '22.0.0', pnpm: '10.0.0'}
 def fixture []: nothing -> string {
     let root = mktemp --directory
@@ -24,6 +24,8 @@ channel = "1.85.0"
 }
 def invoke [root: path, args: list<string>]: record -> record { let state = $in
 cd ($root | path join project)
+hide-env --ignore-errors XDG_DATA_HOME XDG_CACHE_HOME CARGO_HOME
+with-env $state.env {
 with-env {
         HOME: ($root | path join home)
         PATH: ($env.PATH | prepend ($root | path join bin))
@@ -34,7 +36,7 @@ with-env {
         NU_SANDBOX_TEST_NOT_FORWARDED: synthetic-value
     } {
         ^nu $WRAPPER ...$args | complete
-    } }
+    } } }
 def calls [root: path]: nothing -> list<record> {
     open --raw ($root | path join calls) | lines | each { from json }
 }
@@ -260,6 +262,40 @@ def test-sandbox-node-uses-cached-image-and-pnpm-caches []: nothing -> nothing {
     assert ($cache | path exists)
     rm --permanent --recursive $root
 }
+def test-sandbox-node-caches-follow-xdg-directories []: nothing -> nothing {
+    let root = fixture
+    add-node-image $root
+    let data = $root | path join shared data
+    let cache_home = $root | path join shared cache
+    let state = $READY | update env {XDG_DATA_HOME: $data, XDG_CACHE_HOME: $cache_home}
+    let result = $state | invoke $root [pnpm --version]
+    assert equal $result.exit_code 0 $result.stderr
+    let run = calls $root | last | get args
+    let store = $data | path join pnpm
+    let cache = $cache_home | path join pnpm
+    assert ($"type=bind,src=($store),dst=($store)" in $run)
+    assert ($"type=bind,src=($cache),dst=($cache)" in $run)
+    assert ($"pnpm_config_store_dir=($store)/store" in $run)
+    assert ($"pnpm_config_cache_dir=($cache)" in $run)
+    assert ($store | path exists)
+    assert ($cache | path exists)
+    rm --permanent --recursive $root
+}
+def test-sandbox-rust-caches-follow-cargo-home []: nothing -> nothing {
+    let root = fixture
+    add-rust-image $root
+    let cargo_home = $root | path join shared cargo
+    let result = $READY | update env {CARGO_HOME: $cargo_home} | invoke $root [cargo build]
+    assert equal $result.exit_code 0 $result.stderr
+    let run = calls $root | last | get args
+    for directory in [registry git] {
+        let cache = $cargo_home | path join $directory
+        assert ($"type=bind,src=($cache),dst=($cache)" in $run)
+        assert ($cache | path exists)
+    }
+    assert ($"CARGO_HOME=($cargo_home)" in $run)
+    rm --permanent --recursive $root
+}
 def test-sandbox-rust-uses-only-rust-metadata-and-caches []: nothing -> nothing {
     let root = fixture
     add-rust-image $root
@@ -364,6 +400,7 @@ def test-sandbox-docker-failures-propagate []: nothing -> nothing {
             cached: false
             fail: $stage
             code: 17
+            env: {}
         }
         let result = $state | invoke $root [node --version]
         assert equal $result.exit_code 17 $result.stderr
