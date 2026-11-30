@@ -15,24 +15,35 @@
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
     {
-      "matchPackageNames": ["typescript"],
-      "allowedVersions": "<7"
+      "matchPackageNames": ["bun", "@types/bun"],
+      "groupName": "Bun",
+      "groupSlug": "bun",
+      "separateMajorMinor": false,
+      "commitMessagePrefix": "[deps] Bun:",
+      "commitMessageAction": "Update",
+      "commitMessageExtra": "",
+      "group": {
+        "commitMessageTopic": "dependencies"
+      }
     },
     {
-      "matchPackageNames": [
-        "next",
-        "eslint-config-next",
-        "@next/eslint-plugin-next",
-        "eslint",
-        "@eslint/js",
-        "typescript-eslint",
-        "@typescript-eslint/*",
-        "typescript"
-      ],
-      "groupName": "Next.js + ESLint + TypeScript",
-      "groupSlug": "nextjs-tooling",
+      "matchPackageNames": ["oxlint", "@oxlint/plugins", "oxlint-tsgolint"],
+      "groupName": "Oxlint",
+      "groupSlug": "oxlint",
       "separateMajorMinor": false,
-      "commitMessagePrefix": "[deps] Next.js + ESLint + TypeScript:",
+      "commitMessagePrefix": "[deps] Oxlint:",
+      "commitMessageAction": "Update",
+      "commitMessageExtra": "",
+      "group": {
+        "commitMessageTopic": "dependencies"
+      }
+    },
+    {
+      "matchPackageNames": ["next", "@next/eslint-plugin-next"],
+      "groupName": "Next.js",
+      "groupSlug": "nextjs",
+      "separateMajorMinor": false,
+      "commitMessagePrefix": "[deps] Next.js:",
       "commitMessageAction": "Update",
       "commitMessageExtra": "",
       "group": {

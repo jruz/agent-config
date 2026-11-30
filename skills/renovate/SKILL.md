@@ -25,9 +25,9 @@ Group packages whose versions must move together into one `packageRules` entry, 
 
 ## Validation
 
-```bash
-sandbox pnpm --package=renovate@44.178.3 dlx renovate-config-validator --strict renovate.json
-```
+- `just tools::check` validates configuration using the [tools](../tools/SKILL.md) skill.
+- `just tools::renovate-dry-run` previews lookups in `tmp/renovate-dry-run.log`.
+- Inspect the dry-run log.
 
 ## Failed Updates
 
