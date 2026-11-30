@@ -1,0 +1,8 @@
+when:
+  - event: pull_request_closed
+
+steps:
+  - name: CLEANUP
+    image: bash
+    commands:
+      - nomad job stop --purge ${CI_REPO_NAME}-pr-${CI_COMMIT_PULL_REQUEST}

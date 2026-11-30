@@ -1,0 +1,33 @@
+depends_on:
+  - check
+  - playwright
+  - build-pr
+
+when:
+  - event: pull_request
+
+steps:
+  - name: PUSH
+    image: bash
+    commands:
+      - podman push registry.jruz.io/jruz/${CI_REPO_NAME}:${CI_COMMIT_SHA}
+
+  - name: DEPLOY
+    image: bash
+    environment:
+      SOPS_AGE_KEY:
+        from_secret: SOPS_AGE_KEY
+    commands:
+      - set -o pipefail
+      - >-
+        nomad job run -output
+        -hcl2-strict=false
+        -var-file <(sops --decrypt --output-type json .env.dev.yaml)
+        -var="tag=${CI_COMMIT_SHA}"
+        -var="name=${CI_REPO_NAME}-pr-${CI_COMMIT_PULL_REQUEST}"
+        -var="domain=${CI_REPO_NAME}-pr-${CI_COMMIT_PULL_REQUEST}.jruz.io"
+        -var="REVISION=$(echo ${CI_COMMIT_SHA} | cut -c1-7)"
+        nomad-pr.hcl
+        | jq --arg id "${CI_REPO_NAME}-pr-${CI_COMMIT_PULL_REQUEST}"
+        '.Job.ID = $id | .Job.Name = $id'
+        | nomad job run -json -

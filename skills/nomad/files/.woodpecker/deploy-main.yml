@@ -1,0 +1,33 @@
+depends_on:
+  - check
+  - playwright
+  - build-main
+
+when:
+  - event: push
+    branch: main
+  - event: manual
+    branch: main
+
+steps:
+  - name: PUSH
+    image: bash
+    commands:
+      - podman push registry.jruz.io/jruz/${CI_REPO_NAME}:${CI_COMMIT_SHA}
+      - podman push registry.jruz.io/jruz/${CI_REPO_NAME}:main
+
+  - name: DEPLOY
+    image: bash
+    environment:
+      SOPS_AGE_KEY:
+        from_secret: SOPS_AGE_KEY
+    commands:
+      - >-
+        nomad job run
+        -hcl2-strict=false
+        -var-file <(sops --decrypt --output-type json .env.prod.yaml)
+        -var="tag=${CI_COMMIT_SHA}"
+        -var="name=${CI_REPO_NAME}"
+        -var="domain=${CI_REPO_NAME}.jruz.io"
+        -var="REVISION=$(echo ${CI_COMMIT_SHA} | cut -c1-7)"
+        nomad-main.hcl
