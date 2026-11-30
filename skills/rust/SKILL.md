@@ -379,9 +379,15 @@ use crate::services::connector::Error;
 
 THE system SHALL organize modules by feature in `src/` directory.
 
-WHERE a module has multiple Rust implementation files THE system SHALL keep `mod.rs` limited to module declarations and re-exports, with implementation in separate files.
+WHERE a module has one Rust file and no companion assets THE system SHALL write it as `name.rs`, not as a `name/` folder.
 
-WHERE a module folder has only one Rust implementation file THE system SHALL put that implementation in `mod.rs`. Companion assets such as SCSS files do not count as Rust implementation files.
+WHERE a module has several Rust files or companion assets such as SCSS THE system SHALL use a `name/` folder.
+
+WHERE a module folder has several Rust files THE system SHALL keep `mod.rs` limited to `mod` and `pub mod` declarations.
+
+WHERE a module folder has one Rust file plus companion assets THE system SHALL put that implementation in `mod.rs`.
+
+THE system SHALL import through submodule paths such as `caldav::dav::Error` instead of `pub use` re-exports.
 
 THE system SHALL keep private implementation details unexported.
 
@@ -403,7 +409,14 @@ WHERE a module folder contains multiple implementation files THE system SHALL us
 
 THE system SHALL NOT create a submodule with the same name as its containing module to avoid `module_inception` Clippy warnings.
 
-Example of single file module (correct):
+Example of single file module without assets (correct):
+
+```
+src/
+└── session.rs
+```
+
+Example of single file module with assets (correct):
 
 ```
 calendar/
