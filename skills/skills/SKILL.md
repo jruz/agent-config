@@ -55,8 +55,8 @@ The description determines when Claude uses the skill. Make it discoverable:
 
 **Good:**
 
-- "Build backend features with Rust, Axum, SQLx. Use when creating API endpoints, controllers, services, models, database queries, or server-side logic."
-- "Write and debug E2E tests with Playwright. Use when creating integration tests, debugging test failures, updating screenshot baselines, or working with test selectors."
+- "Use Rust, Axum, and SQLx to build API endpoints, services, models, or database queries."
+- "Use Playwright to write E2E tests, debug test failures, update screenshot baselines, or work with test selectors."
 
 **Bad:**
 
@@ -73,7 +73,8 @@ WHERE skills have multiple sections THE skill SHALL organize them logically (str
 
 ## Source of Truth
 
-- Files own implementation; skills own workflow.
+- Put implementation in supporting files.
+- Put workflow guidance in skills.
 - Treat supporting files as the source of truth.
 - Link to files instead of restating their values, rules, commands, or behavior.
 - Keep prose for when to use files, how to integrate them, and decisions they cannot express.
