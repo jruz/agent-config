@@ -54,7 +54,7 @@ $"($env.HOME)/.config"
 
 ## Script Startup
 
-- Do not pass `--no-config-file` to `nu script.nu`, `nu --commands`, or script shebangs; they skip startup configuration by default.
+- Omit `--no-config-file` from `nu script.nu`, `nu --commands`, and script shebangs because they already skip startup configuration.
 - Child processes inherit environment variables, not aliases or custom commands.
 - `--no-config-file` does not clear inherited environment variables.
 
@@ -83,8 +83,9 @@ WITHOUT parentheses, each line is treated as a separate statement.
 - Stream progress and diagnostics.
 - Ask before suppressing either.
 - Do not discard stderr merely because a command succeeded.
-- Let external-command failures propagate. Do not add exit-status checks that only rethrow the failure.
-- Assign external output with `let` before piping it. A failing external command in the middle of a pipeline does not stop the pipeline.
+- Let external-command failures propagate without exit-status checks that only rethrow them.
+- Assign external output with `let` before piping it so failures propagate.
+- A failing external command in the middle of a pipeline does not stop the pipeline.
 - Review output handling and failure handling together, one case at a time.
 
 ### Justfile Recipes with Nushell
@@ -207,9 +208,10 @@ def main []: nothing -> string {
 - Discuss one case at a time and wait for approval before applying its handling.
 - Agree whether each failure should recover, display its original diagnostic, or display a concise, actionable message.
 - For agreed failure handling, include a friendly message explaining which operation failed and what the user can do next when known.
-- Use concise messages for expected validation failures. Preserve original diagnostics for unexpected failures.
+- Use concise messages for expected validation failures.
+- Preserve original diagnostics for unexpected failures.
 - Until a handling policy is agreed, let errors propagate unchanged.
-- Do not use `error make`. Use `log error` or `log warning` with an actionable message.
+- Use `log error` or `log warning` with an actionable message instead of `error make`.
 
 ```nushell
 def "main build" [target: string]: nothing -> nothing {
@@ -430,7 +432,7 @@ Errors SHALL propagate unchanged unless the user has agreed to a handling policy
 
 ## Testing
 
-- Run `just nushell::test`.
+- `just nushell::test` runs the tests.
 - Use `std/assert`.
 - Co-locate tests as `<module>.test.nu`.
 - Co-locate executable mocks as `<module>.mock.nu`.
@@ -438,18 +440,18 @@ Errors SHALL propagate unchanged unless the user has agreed to a handling policy
 - Test important failure paths alongside the happy path.
 - Mock external executables through an isolated PATH.
 - Mock built-in commands such as `http post` by defining `def --wrapped "http post" [...args]` before sourcing the code under test.
-- Test script functions in a child process with `nu --commands "source <script>; <function> ..."`; sourcing does not run `main`.
+- Test script functions in a child process with `nu --commands "source <script>; <function> ..."`.
+- Sourcing does not run `main`.
 - Record mock calls as NUON to preserve types such as durations.
 - Hide inherited environment variables the code under test reads, such as `TMUX_PANE`.
-- Never reach the network; stub every request.
-- Use synthetic data and temporary directories; never real secrets.
-- Create temporary directories under the repository `tmp/` with `mktemp --directory --tmpdir-path`, never the system temp directory.
-- Locate the repository `tmp/` from the test file with `path self`.
+- Stub every network request.
+- Use synthetic data and temporary directories.
+- Never use real secrets in tests.
 - Remove each temporary directory at the end of its test.
 - Distinguish mocked command-contract tests from real integration tests.
 
 ## Linting
 
-- Run `just nushell::check`.
+- `just nushell::check` runs the Nushell checks.
 
 THE project-specific rule overrides SHALL go under `# this project` on `nu-lint.toml`
