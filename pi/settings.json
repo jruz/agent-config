@@ -9,6 +9,7 @@
     "openai-codex/gpt-6.2-sol:medium",
     "openai-codex/gpt-6-luna:high",
     "openai-codex/gpt-6.2-astra:medium",
+    "anthropic/claude-opus-5-5:medium",
     "deepseek/deepseek-flash:medium"
   ],
   "lastChangelogVersion": "1.4.0",
@@ -16,6 +17,7 @@
   "tuiMode": "regular",
   "extensions": [
     "~/dev/projects/pi-extensions/extensions/agent-hooks.ts",
+    "~/dev/projects/pi-extensions/extensions/claude.ts",
     "~/dev/projects/pi-extensions/extensions/clear.ts",
     "~/dev/projects/pi-extensions/extensions/codex-account-swap.ts",
     "~/dev/projects/pi-extensions/extensions/context-handoff.ts",
@@ -24,5 +26,8 @@
     "~/dev/projects/pi-extensions/extensions/status-line.ts",
     "~/dev/projects/pi-extensions/extensions/woodpecker/index.ts"
   ],
-  "hideThinkingBlock": true
+  "hideThinkingBlock": true,
+  "warnings": {
+    "anthropicExtraUsage": false
+  }
 }
