@@ -55,10 +55,10 @@ link-pi:
     ln -sfnT {{ root }}/pi/keybindings.json ~/.pi/agent/keybindings.json
     ln -sfnT {{ root }}/pi/mcp.json ~/.pi/agent/mcp.json
     ln -sfnT {{ root }}/pi/models.json ~/.pi/agent/models.json
+    ln -sfnT {{ root }}/pi/prompts ~/.pi/agent/prompts
     ln -sfnT {{ root }}/global/AGENTS.md ~/.pi/agent/AGENTS.md
     ln -sfnT {{ root }}/skills ~/.pi/agent/skills
     ln -sfnT {{ root }}/hooks ~/.pi/agent/agent-config-hooks
-    ln -sfnT {{ root }}/pi/prompts ~/.pi/agent/prompts
 
 link-codex:
     mkdir --parents ~/.codex ~/.agents
