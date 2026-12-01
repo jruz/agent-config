@@ -2,3 +2,6 @@ minimumReleaseAge: 10080
 
 allowBuilds:
   esbuild: false
+minimumReleaseAgeExclude:
+  # Renovate security update: next@16.4.5
+  - next@16.4.5
