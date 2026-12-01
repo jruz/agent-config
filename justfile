@@ -50,6 +50,7 @@ link-pi:
     mkdir --parents ~/.pi/agent/themes
     rm --force ~/.pi/agent/hooks
     ln -sfnT {{ root }}/pi/settings.json ~/.pi/agent/settings.json
+    ln -sfnT {{ root }}/pi/subagents.json ~/.pi/agent/subagents.json
     ln -sfnT {{ root }}/pi/keybindings.json ~/.pi/agent/keybindings.json
     ln -sfnT {{ root }}/pi/mcp.json ~/.pi/agent/mcp.json
     ln -sfnT {{ root }}/pi/models.json ~/.pi/agent/models.json
