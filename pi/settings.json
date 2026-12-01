@@ -25,6 +25,7 @@
     "~/dev/projects/pi-extensions/extensions/subagents/index.ts",
     "~/dev/projects/pi-extensions/extensions/messenger/index.ts",
     "~/dev/projects/pi-extensions/extensions/status-line.ts",
+    "~/dev/projects/pi-extensions/extensions/tool-visibility.ts",
     "~/dev/projects/pi-extensions/extensions/woodpecker/index.ts"
   ],
   "hideThinkingBlock": true,
