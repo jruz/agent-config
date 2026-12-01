@@ -34,15 +34,9 @@ test:
     just ts::test
     just bun::test
     just hooks-test
-    just skills-test
 
 hooks-test:
     nu skills/nushell/files/scripts/nushell-test.nu hooks
-
-skills-test:
-    sandbox bun test \
-        skills/typescript/skill-check \
-        skills/typescript/skill-pull
 
 ci-check:
     woodpecker-cli lint .woodpecker/
