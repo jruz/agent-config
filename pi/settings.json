@@ -1,6 +1,7 @@
 {
   "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "medium",
+  "defaultTools": ["+codemode"],
   "compaction": {
     "enabled": false
   },
