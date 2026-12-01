@@ -10,7 +10,7 @@
     "skills/nextjs/files/.oxlint/plugin.ts!",
     "skills/nextjs/files/scripts/lib/*.ts!",
     "skills/playwright/playwright.config.ts",
-    "skills/playwright/fixtures.ts",
+    "skills/playwright/fixtures.ts"
   ],
   "project": ["**/*.ts!", ".oxlint/**/*.ts"],
   "ignoreFiles": ["scripts/lib/output.ts", "scripts/lib/table*.ts"],
