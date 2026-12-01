@@ -47,7 +47,8 @@ link:
     just link-pi
 
 link-pi:
-    mkdir --parents ~/.pi/agent/themes
+    mkdir --parents ~/.pi/agent
+    ln -sfnT "{{ root }}/pi/themes" ~/.pi/agent/themes
     rm --force ~/.pi/agent/hooks
     ln -sfnT {{ root }}/pi/settings.json ~/.pi/agent/settings.json
     ln -sfnT {{ root }}/pi/subagents.json ~/.pi/agent/subagents.json
@@ -58,9 +59,6 @@ link-pi:
     ln -sfnT {{ root }}/skills ~/.pi/agent/skills
     ln -sfnT {{ root }}/hooks ~/.pi/agent/agent-config-hooks
     ln -sfnT {{ root }}/pi/prompts ~/.pi/agent/prompts
-    ln -sfnT \
-        {{ root }}/pi/themes/agent-config-dark.json \
-        ~/.pi/agent/themes/agent-config-dark.json
 
 link-codex:
     mkdir --parents ~/.codex ~/.agents
