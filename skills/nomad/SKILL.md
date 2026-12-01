@@ -32,6 +32,8 @@ For project setup follow [SETUP.md](SETUP.md).
 - Deploy immutable commit-SHA tags.
 - Keep `main` as an additional production image tag.
 - Match the workflow structure in `~/dev/projects/tools/.woodpecker/` and `~/dev/projects/jruz.io/.woodpecker/`.
+- Use the preview templates to skip Renovate preview builds and deploys. Keep PR checks and Playwright enabled.
+- Filter on `CI_COMMIT_SOURCE_BRANCH`, not the author or target branch.
 - Keep PR cleanup separate so closing a PR does not depend on successful checks or builds.
 - Set unique PR job IDs and names through the Nomad JSON output before submitting the job.
 - Keep persistent production volumes out of PR jobs.
