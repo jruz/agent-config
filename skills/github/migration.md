@@ -39,7 +39,9 @@ Preserve application data and never print credentials, raw webhook responses, or
 
 ## Clean Up
 
-1. Use `codeberg-settings` to set `private = true` before `archived = true`, following the [Codeberg skill](../codeberg/SKILL.md).
-   - Archiving alone does not change visibility.
-2. Remove the `codeberg` remote after both settings are verified.
-3. Report anything not migrated or verified, including issues, releases, and other forge-only data.
+1. Run `codeberg repo edit --repo OWNER/REPO --private true` using the original Codeberg repository name.
+2. Verify privacy with `codeberg repo view --repo OWNER/REPO`.
+3. Run `codeberg repo edit --repo OWNER/REPO --archived true`.
+4. Verify privacy and archive status with `codeberg repo view --repo OWNER/REPO`.
+5. Remove the `codeberg` remote after both settings are verified.
+6. Report anything not migrated or verified, including issues, releases, and other forge-only data.
