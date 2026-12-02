@@ -215,6 +215,16 @@
             "command": "~/.claude/hooks/herdr-status state=idle"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "direnv export bash > \"$CLAUDE_ENV_FILE\"",
+            "timeout": 300,
+            "statusMessage": "Loading direnv environment"
+          }
+        ]
       }
     ],
     "Notification": [
