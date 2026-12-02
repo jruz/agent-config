@@ -24,6 +24,8 @@ Keep `PLAN.md` at the workspace root and out of version control.
 - [ ] `just check` passes.
 - [ ] `just test` passes.
 - [ ] `slop-detector` passes.
+- [ ] Stage the phase changes for review.
+- [ ] Commit the changes after review approval.
 
 ## Blocker
 ```
@@ -45,9 +47,8 @@ Keep `PLAN.md` at the workspace root and out of version control.
 - Work on the first unchecked todo.
 - Mark each todo complete immediately.
 - Update the plan when requirements change.
-- Verify all acceptance criteria before completing a phase.
-- Stage the phase changes for review after the criteria pass.
 - Leave unrelated files and hunks unstaged.
+- Commit only after review approval.
 - Wait for review before starting the next phase.
 
 ## Blockers
@@ -59,5 +60,12 @@ Keep `PLAN.md` at the workspace root and out of version control.
 ## CLI
 
 - Run `plan <command> --help` for command options.
+- Run `plan check` for a validation report.
+- Run `plan check --json-schema` for its JSON Schema.
+- Run `plan fix` to make a plan conform.
+- Run `plan insert` to add a phase.
+- Run `plan move` to reorder a phase.
+- Run `plan prune` to remove completed phases.
+- Run `plan remove` to remove a phase.
+- Run `plan version` to show version information.
 - Preview destructive commands with `--dry-run`.
-- Restore the printed snapshot to undo an applied edit.
