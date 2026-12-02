@@ -328,5 +328,6 @@
   "showTurnDuration": false,
   "terminalProgressBarEnabled": false,
   "crossSessionInbound": "accept",
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "enableWorkflows": true
 }
