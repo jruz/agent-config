@@ -5,7 +5,7 @@ description: Debug UI with chrome-cli via CDP. Use when visually verifying chang
 
 # UI Debugging with chrome-cli
 
-Use `chrome-cli --help` and `chrome-cli <command> --help` for commands and flags.
+See `chrome-cli --help` and `chrome-cli <command> --help` for commands and flags.
 
 For a session, capture the ID from `s=$(chrome-cli launch --url http://localhost:3000)` and pass `-s "$s"` to subsequent commands. Run `chrome-cli kill -s "$s"` when finished.
 
@@ -14,5 +14,8 @@ For a session, capture the ID from `s=$(chrome-cli launch --url http://localhost
 - Actions wait for navigation, network idle, and a quiet DOM unless `--no-wait` is set.
 - Dialogs are accepted automatically and their text appears in the action output.
 - Start the dev server and navigate without polling: `navigate` retries refused connections until its timeout.
+- Use `chrome-cli emulate --session "$s" --viewport mobile` when interacting with the mobile layout.
+- Use `chrome-cli screenshot --session "$s" --viewport mobile,desktop` when only capturing screenshots.
+- Screenshot viewport overrides restore the prior viewport.
 - Screenshots print paths that can be read for visual verification.
 - On Linux, `kill-all --include-orphans` stops all chrome-cli daemons and browsers for the current user, including other agents' sessions.
