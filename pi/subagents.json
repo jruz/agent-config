@@ -1,5 +1,12 @@
 {
-  "provider": "openai-codex",
-  "model": "gpt-6.1-terra",
-  "thinkingLevel": "medium"
+  "worker": {
+    "provider": "openai-codex",
+    "model": "gpt-6.1-terra",
+    "thinkingLevel": "medium"
+  },
+  "reviewer": {
+    "provider": "openai-codex",
+    "model": "gpt-6.2-sol",
+    "thinkingLevel": "medium"
+  }
 }
