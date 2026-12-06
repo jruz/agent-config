@@ -155,7 +155,7 @@ THE system SHALL measure performance before and after optimization changes.
 
 THE system SHALL use Stylelint for CSS/SCSS linting.
 
-THE developer SHALL run `just css-lint` to lint CSS/SCSS files.
+THE developer SHALL run the project's Stylelint recipe to lint CSS/SCSS files.
 
 THE linter SHALL check for syntax errors and formatting issues.
 
@@ -169,7 +169,4 @@ THE linter configuration SHALL be version controlled.
 
 ## Linter Configuration
 
-See Skill(checks) for:
-
-- `stylelintrc.json` - Stylelint configuration with BEM pattern enforcement
-- `justfile` - Recipes for `css-lint` and `css-lint-fix`
+Use the [Next.js Stylelint setup](../nextjs/SETUP.md#stylelint) for the shared CSS config and recipes.

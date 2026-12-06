@@ -47,13 +47,6 @@ toml-fix:
         --extension toml \
         --exec taplo format
 
-# CSS - stylelint
-css-check:
-    bun stylelint "src/**/*.css"
-
-css-fix:
-    bun stylelint "src/**/*.css" --fix
-
 # Lua - selene/stylua
 lua-check:
     selene .

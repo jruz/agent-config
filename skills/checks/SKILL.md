@@ -30,7 +30,6 @@ All templates are in this skill folder:
 | `justfile`           | All recipe templates                                            |
 | `Cargo.toml`         | Rust linting configuration (`[lints]` table) — see `rust` skill |
 | `nu-lint.toml`       | Nushell linting — see Skill(nushell)                            |
-| `stylelintrc.json`   | CSS linting (extended)                                          |
 | `yamllint.yaml`      | YAML linting                                                    |
 | `flake-snippets.nix` | Nix flake input and package references                          |
 
@@ -47,10 +46,13 @@ All templates are in this skill folder:
 | Shell    | shellcheck/shfmt      | `pkgs.shellcheck`, `pkgs.shfmt`              | None                                |
 | YAML     | yamllint              | `pkgs.yamllint`                              | `.yamllint.yaml`                    |
 | TOML     | taplo                 | `pkgs.taplo`                                 | None                                |
-| CSS      | stylelint             | Via npm                                      | `.stylelintrc.json`                 |
 | Lua      | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
 | SQL      | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
 | CI       | woodpecker-cli        | `pkgs.woodpecker-cli`                        | None                                |
+
+### CSS
+
+Follow the [Next.js Stylelint setup](../nextjs/SETUP.md#stylelint) for the shared CSS config and recipes.
 
 ### Markdown
 

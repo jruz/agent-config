@@ -37,6 +37,17 @@ Merge the [files/](files/) templates into the repository root without removing p
 - Use native element attributes for dynamic values.
 - Run validation recipes in CI, including browser tests and linting, alongside Next.js builds.
 
+## Stylelint
+
+For projects that lint CSS with Stylelint:
+
+- `sandbox pnpm add --save-dev --save-exact stylelint stylelint-config-standard` installs the linter and its base config.
+- Copy the [Stylelint config](files/.stylelintrc.json) to `.stylelintrc.json`.
+- Copy the [CSS module](files/.just/css.just) to `.just/css.just`.
+- Add `mod css '.just/css.just'` to the root `justfile`.
+- `just css::check` belongs in the aggregate `check` recipe.
+- `just css::fix` belongs in the aggregate `fix` recipe.
+
 ## Dependency Automation
 
 Follow the [Renovate skill](../renovate/SKILL.md) and copy [nextjs.renovate.json](../renovate/files/nextjs.renovate.json) to the project root as `renovate.json`. Keep the compatibility checks in [SKILL.md](SKILL.md#dependency-changes) as merge gates.
