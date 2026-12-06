@@ -1,4 +1,5 @@
 mod just 'just.just'
+mod markdown 'markdown.just'
 mod nix 'nix.just'
 mod nushell 'nushell.just'
 mod woodpecker 'woodpecker.just'
@@ -7,6 +8,7 @@ mod oxfmt 'oxfmt.just'
 
 check:
     just --justfile {{ justfile() }} just::check
+    just --justfile {{ justfile() }} markdown::check
     just --justfile {{ justfile() }} nix::check
     just --justfile {{ justfile() }} nushell::check
     just --justfile {{ justfile() }} woodpecker::check
@@ -18,6 +20,7 @@ test *ARGS:
 
 fix:
     just --justfile {{ justfile() }} just::fix
+    just --justfile {{ justfile() }} markdown::fix
     just --justfile {{ justfile() }} nix::fix
     just --justfile {{ justfile() }} nushell::fix
     just --justfile {{ justfile() }} oxfmt::fix

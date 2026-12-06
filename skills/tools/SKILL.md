@@ -17,7 +17,7 @@ Packages live in [files/.tools/flake.nix](files/.tools/flake.nix).
 - Copy [files/.just/tools.just](files/.just/tools.just) into `.just/tools.just`.
 - Add `mod tools '.just/tools.just'` to the root justfile.
 - Copy [the shared Nushell test runner](../nushell/files/scripts/nushell-test.nu) to `scripts/nushell-test.nu`.
-- Delete tool modules for checks that will stay in the project's main `check`.
+- Delete modules for validators you do not want in `.tools`.
 - Keep the Oxfmt module in `.tools/` only for Rust projects.
 - Remove migrated validators from the main shell and its check and fix recipes.
 - Delete each deleted module's `mod` line, `check` and `fix` calls, and flake packages.
@@ -25,8 +25,18 @@ Packages live in [files/.tools/flake.nix](files/.tools/flake.nix).
 - Delete `nu-lint.toml` when the `nushell` module is deleted.
 - Preserve existing project-specific Nushell rules when merging `nu-lint.toml`.
 - Keep `tools::check`, `tools::test` and `tools::fix` out of aggregate recipes and CI.
-- Keep tool packages out of the project's main development shell.
+- Keep packages for `.tools`-only validators out of the main development shell.
 - Keep `VERSION` in `.tools/renovate.just` equal to the Renovate runner image pin.
+
+## Markdown
+
+- Copy the [default config](files/.markdownlint-cli2.jsonc) to the project root for new setups.
+- Preserve the project's existing Markdown lint rules.
+- Add `markdownlint-cli2` to the main development shell to run Markdown in CI.
+- Copy the [shared module](files/.just/markdown.just) to `.just/markdown.just` for the main shell.
+- Add `mod markdown '.just/markdown.just'` to the root `justfile` for the main shell.
+- `just markdown::check` belongs in the aggregate `check` recipe for the main shell.
+- `just markdown::fix` belongs in the aggregate `fix` recipe for the main shell.
 
 ## Verify
 

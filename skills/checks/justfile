@@ -16,13 +16,6 @@ js-fix:
     biome check --fix .
     biome format --write .
 
-# Markdown - markdownlint-cli2
-md-check:
-    markdownlint-cli2 '**/*.md'
-
-md-fix:
-    markdownlint-cli2 --fix '**/*.md'
-
 # Rust - see rust skill for recipes
 
 # Nushell - see nushell skill for recipes

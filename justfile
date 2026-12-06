@@ -1,5 +1,6 @@
 mod ts '.just/ts.just'
 mod bun '.just/bun.just'
+mod markdown '.just/markdown.just'
 mod nix '.just/nix.just'
 mod nushell '.just/nushell.just'
 
@@ -19,7 +20,7 @@ fix:
         nix::fix \
         nushell::fix \
         ts::fix \
-        md-fix
+        markdown::fix
 
 check:
     just parallel \
@@ -27,7 +28,7 @@ check:
         nix::check \
         nushell::check \
         ts::check \
-        md-check
+        markdown::check
 
 test:
     just ts::test
@@ -75,12 +76,6 @@ link-claude:
     ln -sfnT {{ root }}/global/CLAUDE.md ~/.claude/CLAUDE.md
     ln -sfnT {{ root }}/output-styles ~/.claude/output-styles
     ln -sfnT {{ root }}/keybindings.json ~/.claude/keybindings.json
-
-md-check:
-    sandbox pnpm exec markdownlint-cli2 "**/*.md"
-
-md-fix:
-    sandbox pnpm exec markdownlint-cli2 --fix "**/*.md"
 
 claude-migrate OLD_PATH NEW_PATH:
     bun scripts/migrate-project.ts {{ OLD_PATH }} {{ NEW_PATH }}

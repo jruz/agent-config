@@ -14,6 +14,5 @@
   ],
   "project": ["**/*.ts!", ".oxlint/**/*.ts"],
   "ignoreFiles": ["scripts/lib/output.ts", "scripts/lib/table*.ts"],
-  "ignoreDependencies": ["markdownlint-cli2"],
   "ignoreBinaries": ["sops", "sandbox"]
 }

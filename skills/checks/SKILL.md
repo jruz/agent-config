@@ -25,17 +25,16 @@ Aggregate recipes:
 
 All templates are in this skill folder:
 
-| File                      | Purpose                                                         |
-| ------------------------- | --------------------------------------------------------------- |
-| `justfile`                | All recipe templates                                            |
-| `biome.json`              | Base JS/TS/JSON/CSS config (strict)                             |
-| `biome-cli.json`          | CLI tools config (extends base, relaxes rules)                  |
-| `Cargo.toml`              | Rust linting configuration (`[lints]` table) — see `rust` skill |
-| `markdownlint-cli2.jsonc` | Markdown linting                                                |
-| `nu-lint.toml`            | Nushell linting — see Skill(nushell)                            |
-| `stylelintrc.json`        | CSS linting (extended)                                          |
-| `yamllint.yaml`           | YAML linting                                                    |
-| `flake-snippets.nix`      | Nix flake input and package references                          |
+| File                 | Purpose                                                         |
+| -------------------- | --------------------------------------------------------------- |
+| `justfile`           | All recipe templates                                            |
+| `biome.json`         | Base JS/TS/JSON/CSS config (strict)                             |
+| `biome-cli.json`     | CLI tools config (extends base, relaxes rules)                  |
+| `Cargo.toml`         | Rust linting configuration (`[lints]` table) — see `rust` skill |
+| `nu-lint.toml`       | Nushell linting — see Skill(nushell)                            |
+| `stylelintrc.json`   | CSS linting (extended)                                          |
+| `yamllint.yaml`      | YAML linting                                                    |
+| `flake-snippets.nix` | Nix flake input and package references                          |
 
 ## Tool Reference
 
@@ -55,6 +54,10 @@ All templates are in this skill folder:
 | Lua            | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
 | SQL            | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
 | CI             | woodpecker-cli        | `pkgs.woodpecker-cli`                        | None                                |
+
+### Markdown
+
+Follow the [Tools skill](../tools/SKILL.md#markdown) for the shared Markdown recipes.
 
 ### Nix
 
