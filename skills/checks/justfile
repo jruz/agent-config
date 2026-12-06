@@ -11,17 +11,6 @@ gleam-fix:
 
 # Nushell - see nushell skill for recipes
 
-# TOML - taplo
-toml-check:
-    fd \
-        --extension toml \
-        --exec taplo format --check
-
-toml-fix:
-    fd \
-        --extension toml \
-        --exec taplo format
-
 # Lua - selene/stylua
 lua-check:
     selene .
@@ -49,8 +38,6 @@ ansible-check:
 # Aggregate recipes (adapt based on project languages)
 check:
     just rust-check
-    just toml-check
 
 fix:
     just rust-fix
-    just toml-fix

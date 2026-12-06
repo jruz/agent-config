@@ -20,7 +20,6 @@
     sqlx-cli = "pkgs.sqlx-cli";
     statix = "pkgs.statix";
     stylua = "pkgs.stylua";
-    taplo = "pkgs.taplo";
     woodpecker-cli = "pkgs.woodpecker-cli";
     ansible-lint = "pkgs.ansible-lint";
   };
@@ -92,7 +91,6 @@
                 selene
                 statix
                 stylua
-                taplo
                 woodpecker-cli
               ]);
             };

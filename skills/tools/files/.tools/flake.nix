@@ -31,6 +31,7 @@
               nushell
               oxfmt
               statix
+              taplo
               unstable.woodpecker-cli
               yamllint
             ])

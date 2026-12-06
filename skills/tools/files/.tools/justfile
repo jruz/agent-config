@@ -5,6 +5,7 @@ mod nushell 'nushell.just'
 mod woodpecker 'woodpecker.just'
 mod renovate 'renovate.just'
 mod oxfmt 'oxfmt.just'
+mod toml 'toml.just'
 mod yaml 'yaml.just'
 
 check:
@@ -15,6 +16,7 @@ check:
     just --justfile {{ justfile() }} woodpecker::check
     just --justfile {{ justfile() }} renovate::check
     just --justfile {{ justfile() }} oxfmt::check
+    just --justfile {{ justfile() }} toml::check
     just --justfile {{ justfile() }} yaml::check
 
 test *ARGS:
@@ -26,3 +28,4 @@ fix:
     just --justfile {{ justfile() }} nix::fix
     just --justfile {{ justfile() }} nushell::fix
     just --justfile {{ justfile() }} oxfmt::fix
+    just --justfile {{ justfile() }} toml::fix

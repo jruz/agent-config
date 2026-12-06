@@ -38,6 +38,12 @@ Packages live in [files/.tools/flake.nix](files/.tools/flake.nix).
 - `just markdown::check` belongs in the aggregate `check` recipe for the main shell.
 - `just markdown::fix` belongs in the aggregate `fix` recipe for the main shell.
 
+## TOML
+
+- Use the [Taplo module](files/.tools/toml.just) to lint and format TOML files.
+- Preserve the project's existing Taplo config.
+- Remove the TOML module from `.tools` for projects that do not need TOML checks.
+
 ## YAML
 
 - Copy the [default config](files/.yamllint.yaml) to the project root for new setups.

@@ -42,7 +42,6 @@ All templates are in this skill folder:
 | Nushell  | nu-check/nu-lint      | See Skill(nushell)                           | `nu-lint.toml` — see Skill(nushell) |
 | Ansible  | ansible-lint          | `pkgs.ansible-lint`                          | None                                |
 | Nix      | statix/deadnix/nixfmt | `pkgs.statix`, `pkgs.deadnix`, `pkgs.nixfmt` | None                                |
-| TOML     | taplo                 | `pkgs.taplo`                                 | None                                |
 | Lua      | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
 | SQL      | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
 | CI       | woodpecker-cli        | `pkgs.woodpecker-cli`                        | None                                |
@@ -54,6 +53,10 @@ Follow the [Next.js Stylelint setup](../nextjs/SETUP.md#stylelint) for the share
 ### Markdown
 
 Follow the [Tools skill](../tools/SKILL.md#markdown) for the shared Markdown recipes.
+
+### TOML
+
+Follow the [Tools skill](../tools/SKILL.md#toml) for local TOML linting and formatting.
 
 ### YAML
 
