@@ -11,21 +11,6 @@ gleam-fix:
 
 # Nushell - see nushell skill for recipes
 
-# Shell - shellcheck/shfmt
-sh-check:
-    fd \
-        --extension sh \
-        --exec shellcheck \
-        --shell=bash
-    fd \
-        --extension sh \
-        --exec shfmt --diff
-
-sh-fix:
-    fd \
-        --extension sh \
-        --exec shfmt --write
-
 # TOML - taplo
 toml-check:
     fd \
@@ -64,10 +49,8 @@ ansible-check:
 # Aggregate recipes (adapt based on project languages)
 check:
     just rust-check
-    just sh-check
     just toml-check
 
 fix:
     just rust-fix
-    just sh-fix
     just toml-fix

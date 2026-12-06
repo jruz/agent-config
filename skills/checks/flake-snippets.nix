@@ -17,8 +17,6 @@
     nixfmt = "pkgs.nixfmt";
     ripgrep = "pkgs.ripgrep";
     selene = "pkgs.selene";
-    shellcheck = "pkgs.shellcheck";
-    shfmt = "pkgs.shfmt";
     sqlx-cli = "pkgs.sqlx-cli";
     statix = "pkgs.statix";
     stylua = "pkgs.stylua";
@@ -92,8 +90,6 @@
                 nixfmt
                 ripgrep
                 selene
-                shellcheck
-                shfmt
                 statix
                 stylua
                 taplo

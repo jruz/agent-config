@@ -42,7 +42,6 @@ All templates are in this skill folder:
 | Nushell  | nu-check/nu-lint      | See Skill(nushell)                           | `nu-lint.toml` — see Skill(nushell) |
 | Ansible  | ansible-lint          | `pkgs.ansible-lint`                          | None                                |
 | Nix      | statix/deadnix/nixfmt | `pkgs.statix`, `pkgs.deadnix`, `pkgs.nixfmt` | None                                |
-| Shell    | shellcheck/shfmt      | `pkgs.shellcheck`, `pkgs.shfmt`              | None                                |
 | TOML     | taplo                 | `pkgs.taplo`                                 | None                                |
 | Lua      | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
 | SQL      | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
