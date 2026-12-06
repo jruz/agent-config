@@ -1,7 +1,10 @@
 use lib/log.nu
 
 # Rename a SOPS key across the environment files.
-def main [old_key: string, new_key: string]: nothing -> nothing {
+def main [
+    old_key: string # Key to rename
+    new_key: string # New key name
+]: nothing -> nothing {
     let old = ([$old_key] | to json --raw)
     let new = ([$new_key] | to json --raw)
     for file in (glob '.env.*.yaml') {
