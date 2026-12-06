@@ -8,11 +8,11 @@
 - Before saving or sending text, cut what the intended reader already knows.
 - Research first and ask only when stuck.
 - Run commands yourself rather than asking the user to run them.
-- Present one decision at a time.
-- Wait for feedback and apply it before asking about the next decision.
+- Present one decision at a time, with a Before, After, Impact structure
 - Prefer bullet points over paragraphs.
 - `just check`, `just test`, and `slop-detector` must run on background batch.
 - if you are asked a question while working, reply and continue working
+- when using messenger keep the messages to a minimum to not waste usage
 
 ## environment and secrets
 
