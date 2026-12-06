@@ -58,6 +58,22 @@ type User = z.infer<typeof UserSchema>;
 const parseUsers = (data: unknown): readonly User[] => UsersSchema.parse(data);
 ```
 
+## Configuration
+
+THE system SHALL read application configuration from environment variables at the application entry point.
+
+THE system SHALL validate environment variables with Zod before starting the application.
+
+THE system SHALL fail clearly when required configuration is missing or invalid.
+
+THE system SHALL NOT provide default configuration values.
+
+THE system SHALL pass validated configuration explicitly to modules that need it.
+
+THE system SHALL NOT infer the deployment environment or version from the hostname, DOM, or other runtime state.
+
+WHERE browser code uses Vite THE system SHALL access public configuration through `import.meta.env` and SHALL NOT expose secrets.
+
 ## Module Structure
 
 THE system SHALL use ES modules with `import` and `export`.
