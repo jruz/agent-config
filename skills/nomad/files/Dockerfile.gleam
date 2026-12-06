@@ -1,4 +1,4 @@
-FROM nixos/nix:2.28.3 AS build
+FROM nixos/nix:2.36.0 AS build
 
 RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 WORKDIR /app
