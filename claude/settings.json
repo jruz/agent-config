@@ -167,7 +167,6 @@
       "Skill(woodpecker)",
       "Skill(worktrees)",
       "WebFetch(domain:api.github.com)",
-      "WebFetch(domain:biomejs.dev)",
       "WebFetch(domain:code.claude.com)",
       "WebFetch(domain:developer.mozilla.org)",
       "WebFetch(domain:doc.rust-lang.org)",

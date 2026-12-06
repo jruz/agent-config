@@ -28,8 +28,6 @@ All templates are in this skill folder:
 | File                 | Purpose                                                         |
 | -------------------- | --------------------------------------------------------------- |
 | `justfile`           | All recipe templates                                            |
-| `biome.json`         | Base JS/TS/JSON/CSS config (strict)                             |
-| `biome-cli.json`     | CLI tools config (extends base, relaxes rules)                  |
 | `Cargo.toml`         | Rust linting configuration (`[lints]` table) — see `rust` skill |
 | `nu-lint.toml`       | Nushell linting — see Skill(nushell)                            |
 | `stylelintrc.json`   | CSS linting (extended)                                          |
@@ -38,22 +36,21 @@ All templates are in this skill folder:
 
 ## Tool Reference
 
-| Language       | Tool                  | Flake Package                                | Config                              |
-| -------------- | --------------------- | -------------------------------------------- | ----------------------------------- |
-| Gleam          | gleam format/build    | `pkgs.gleam`                                 | None                                |
-| JS/TS/JSON/CSS | Biome                 | `pkgs.biome`                                 | `biome.json`                        |
-| Markdown       | markdownlint-cli2     | `pkgs.markdownlint-cli2`                     | `.markdownlint-cli2.jsonc`          |
-| Rust           | clippy/rustfmt        | rust-overlay                                 | None                                |
-| Nushell        | nu-check/nu-lint      | See Skill(nushell)                           | `nu-lint.toml` — see Skill(nushell) |
-| Ansible        | ansible-lint          | `pkgs.ansible-lint`                          | None                                |
-| Nix            | statix/deadnix/nixfmt | `pkgs.statix`, `pkgs.deadnix`, `pkgs.nixfmt` | None                                |
-| Shell          | shellcheck/shfmt      | `pkgs.shellcheck`, `pkgs.shfmt`              | None                                |
-| YAML           | yamllint              | `pkgs.yamllint`                              | `.yamllint.yaml`                    |
-| TOML           | taplo                 | `pkgs.taplo`                                 | None                                |
-| CSS            | stylelint             | Via npm                                      | `.stylelintrc.json`                 |
-| Lua            | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
-| SQL            | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
-| CI             | woodpecker-cli        | `pkgs.woodpecker-cli`                        | None                                |
+| Language | Tool                  | Flake Package                                | Config                              |
+| -------- | --------------------- | -------------------------------------------- | ----------------------------------- |
+| Gleam    | gleam format/build    | `pkgs.gleam`                                 | None                                |
+| Markdown | markdownlint-cli2     | `pkgs.markdownlint-cli2`                     | `.markdownlint-cli2.jsonc`          |
+| Rust     | clippy/rustfmt        | rust-overlay                                 | None                                |
+| Nushell  | nu-check/nu-lint      | See Skill(nushell)                           | `nu-lint.toml` — see Skill(nushell) |
+| Ansible  | ansible-lint          | `pkgs.ansible-lint`                          | None                                |
+| Nix      | statix/deadnix/nixfmt | `pkgs.statix`, `pkgs.deadnix`, `pkgs.nixfmt` | None                                |
+| Shell    | shellcheck/shfmt      | `pkgs.shellcheck`, `pkgs.shfmt`              | None                                |
+| YAML     | yamllint              | `pkgs.yamllint`                              | `.yamllint.yaml`                    |
+| TOML     | taplo                 | `pkgs.taplo`                                 | None                                |
+| CSS      | stylelint             | Via npm                                      | `.stylelintrc.json`                 |
+| Lua      | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
+| SQL      | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
+| CI       | woodpecker-cli        | `pkgs.woodpecker-cli`                        | None                                |
 
 ### Markdown
 
@@ -67,21 +64,9 @@ Follow the [Nix skill](../nix/SKILL.md) for the shared check and fix module.
 
 For nu-lint package definition, `nu-lint.toml` configuration, `nu-lint.nix` devenv module, and justfile recipes, see Skill(nushell).
 
-## Biome Setup
+### TypeScript
 
-### Web Projects
-
-Copy `biome.json` to project root.
-
-### CLI Projects (Bun/Node)
-
-Copy both files, rename for extends:
-
-```
-project/
-├── biome-base.json    # copied from skill's biome.json
-└── biome.json         # copied from skill's biome-cli.json
-```
+Follow the [Template skill](../template/SKILL.md) for the shared TypeScript lint and format setup.
 
 ## Minimal Flake Template
 

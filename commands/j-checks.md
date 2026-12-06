@@ -12,7 +12,7 @@ Use `Skill(checks)` for reference.
    - File extensions present (detect which tools should apply)
    - Existing justfile and its lint/fmt recipes
    - Existing flake.nix and its packages
-   - Existing config files (biome.json, nu-lint.toml, etc.)
+   - Existing config files such as `.oxfmtrc.json` and `nu-lint.toml`
 
 2. **Compare against skill standards**:
    - Recipe naming: Does it follow `lang-lint`, `lang-lint-fix`, `lang-fmt`, `lang-fmt-fix`?
@@ -29,7 +29,7 @@ Use `Skill(checks)` for reference.
    ## Tools That Should Apply
    | Tool | Status | Notes |
    |------|--------|-------|
-   | biome | ✅ Present | ... |
+   | oxfmt | ✅ Present | ... |
    | clippy | ⚠️ Missing recipe | ... |
    | nu-lint | ❌ Not installed | ... |
 
@@ -43,7 +43,7 @@ Use `Skill(checks)` for reference.
    ## Config Audit
    | File | Status | Differences |
    |------|--------|-------------|
-   | biome.json | ⚠️ Differs | Missing CSS rules |
+   | .oxfmtrc.json | ⚠️ Differs | Project-specific ignores |
    | nu-lint.toml | ✅ Matches | - |
 
    ## Recommendations
@@ -53,7 +53,7 @@ Use `Skill(checks)` for reference.
 
 4. **Discuss differences**:
    - If project uses different recipe names, ask: "Project uses `rust-check` instead of `rust-lint`. Keep project convention or align with skill?"
-   - If project has extra rules/config, note: "Project has stricter biome rules - this is project-specific, keeping as-is"
+   - If project has extra rules/config, note: "Project has intentional formatting rules - keep them as-is"
    - If project is missing something, suggest: "Missing `nu-lint` - add it?"
 
 5. **Identify skill improvements**:

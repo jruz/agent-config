@@ -7,15 +7,6 @@ gleam-check:
 gleam-fix:
     gleam format
 
-# JavaScript/TypeScript/JSON/CSS - Biome
-js-check:
-    biome check .
-    biome format .
-
-js-fix:
-    biome check --fix .
-    biome format --write .
-
 # Rust - see rust skill for recipes
 
 # Nushell - see nushell skill for recipes
@@ -89,14 +80,12 @@ ansible-check:
 
 # Aggregate recipes (adapt based on project languages)
 check:
-    just js-check
     just rust-check
     just sh-check
     just yaml-check
     just toml-check
 
 fix:
-    just js-fix
     just rust-fix
     just sh-fix
     just toml-fix

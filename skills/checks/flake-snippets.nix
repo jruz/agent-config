@@ -10,7 +10,6 @@
   };
 
   packages = {
-    biome = "pkgs.biome";
     deadnix = "pkgs.deadnix";
     fd = "pkgs.fd";
     just = "pkgs.just";
@@ -87,7 +86,6 @@
               buildInputs = [
                 rust-version
               ] ++ (with pkgs; [
-                biome
                 deadnix
                 fd
                 just
