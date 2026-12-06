@@ -11,7 +11,7 @@
 - Present one decision at a time.
 - Wait for feedback and apply it before asking about the next decision.
 - Prefer bullet points over paragraphs.
-- `just check`, `just test`, and `slop-detector` must pass on each phase.
+- `just check`, `just test`, and `slop-detector` must run on background batch.
 - if you are asked a question while working, reply and continue working
 
 ## environment and secrets
@@ -88,6 +88,9 @@
 - keep them short and focused
 - use references to files for context avoid mentioning information that can grow stale
 - one item per bullet, don't put multiple items separated by commas
+- README is meant for general project overview, not for implementation details
+- AGENTS.md is meant for general guidelines for agents, not for implementation details
+- specs are meant for general requirements, not for implementation details
 
 ## justfiles
 
@@ -104,7 +107,7 @@
 - Use Nushell for scripts that orchestrate host tools and local files.
 - Use TypeScript with Bun for HTTP API workflows and logic that benefits from static types.
 - `just nushell::test` runs the Nushell script tests.
-- Test TypeScript scripts with `bun test` through the sandbox.
+- Test TypeScript scripts with `bun test`.
 
 ## commits
 
@@ -116,9 +119,11 @@
 ## plan
 
 - Always use `PLAN.md` for implementation work, even without a request.
+- be careful to no replace an existing plan
 - quick questions and read-only investigations don't need a plan
 - keep tasks short and clear with one action per todo
 - Update the plan as requirements change.
+- Only add new phases if the tasks are truly not in the same scope of the current phase.
 - Remove outdated tasks.
 - mark tasks complete as soon as they're done
 - Record decisions in the relevant todos instead of separate logs or notes.
@@ -140,14 +145,17 @@
 - Use `background.start_batch` for independent finite jobs.
 - Set `notify_on_exit: true` for single finite background jobs.
 - Wait for completion notifications before checking background job results.
-- Never poll background jobs for status.
+- Never poll background jobs for status, you will get notified automatically.
 - `just playwright`, `just watch`, and `just install` must run in the background.
+- `just playwright` only run it at the end of a phase to save time.
 - Verify the flake builds after changing it.
 - Ask the user to reload the shell to make updated tools available.
 - use ripgrep (rg) instead of grep for searching
 - use fd instead of find for finding files
 - Use the package manager to add the latest dependency version instead of editing manifest files by hand.
 - never run multiple Bash commands in a single line, execute them one at a time so each can be easily reviewed
+- always pull with rebase
+- if after a pull you get told to run a command by the hook, run it
 
 ## problems
 
