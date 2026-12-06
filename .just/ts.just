@@ -48,7 +48,7 @@ oxlint-fix:
     sandbox pnpm exec oxlint --config .oxlintrc.json --fix .
 
 oxlint-rules-test:
-    sandbox node --test .oxlint/*.test.ts
+    sandbox node --test .oxlint/base/*.test.ts
 
 tsc-check:
     sandbox pnpm run tsc-check

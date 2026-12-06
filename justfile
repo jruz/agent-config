@@ -1,22 +1,15 @@
 mod ts '.just/ts.just'
 mod bun '.just/bun.just'
 
+mod tools '.just/tools.just'
+
+import '.just/parallel.just'
+
 root := justfile_directory()
 
-parallel +RECIPES:
-    #!/usr/bin/env nu
-    let runs = ([{{ RECIPES }}] | par-each {|recipe|
-        ^just $recipe o+e>| complete | insert recipe $recipe })
-    for run in $runs {
-        if $run.exit_code == 0 {
-            print $"PASS ($run.recipe)"
-        } else {
-            print $"FAIL ($run.recipe)" $run.stdout
-        }
-    }
-    if ($runs | any {|run| $run.exit_code != 0 }) { exit 1 }
-
 setup:
+    direnv allow
+    just git-hooks
     just ts::install
 
 fix:
@@ -128,3 +121,6 @@ claude-migrate OLD_PATH NEW_PATH:
 
 codex-config-sync:
     bun scripts/codex-config-sync.ts
+
+git-hooks:
+    git config --local core.hooksPath .githooks

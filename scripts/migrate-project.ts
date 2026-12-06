@@ -7,11 +7,13 @@ import {
   statSync,
 } from "fs";
 import { join } from "path";
+import { z } from "zod";
 import { log } from "./lib/log.ts";
 
-const args = process.argv.slice(2);
-const [oldPath, newPath] = args;
-if (args.length !== 2 || oldPath === undefined || newPath === undefined) {
+const paths = z.tuple([z.string().min(1), z.string().min(1)]);
+const argv = process.argv.slice(2);
+const args = paths.safeParse(argv);
+if (!args.success) {
   log.error("Usage: migrate-project <old-path> <new-path>");
   log.error(
     "Example: migrate-project /mnt/work/projects/trader /home/jruz/dev/trader",
@@ -19,6 +21,7 @@ if (args.length !== 2 || oldPath === undefined || newPath === undefined) {
   process.exit(1);
 }
 
+const [oldPath, newPath] = args.data;
 const home = process.env["HOME"];
 if (home === undefined) {
   log.error("HOME not set");
@@ -129,7 +132,10 @@ const migrateDir = (dir: string): MigrationResult => {
 
   const files = walkFiles(oldDir, isTargetFile);
   const counts = files.map(replaceInFile);
-  const replacements = counts.reduce((sum, c) => sum + c, 0);
+  let replacements = 0;
+  counts.forEach((count) => {
+    replacements += count;
+  });
   const changed = counts.filter((c) => c > 0).length;
 
   try {
@@ -144,9 +150,12 @@ const migrateDir = (dir: string): MigrationResult => {
   return { files: changed, replacements };
 };
 
-const results = projectDirs.map(migrateDir);
-let totalFiles = results.reduce((sum, r) => sum + r.files, 0);
-let totalReplacements = results.reduce((sum, r) => sum + r.replacements, 0);
+let totalFiles = 0;
+let totalReplacements = 0;
+projectDirs.map(migrateDir).forEach((result) => {
+  totalFiles += result.files;
+  totalReplacements += result.replacements;
+});
 
 if (existsSync(historyFile)) {
   const count = replaceInFile(historyFile);
