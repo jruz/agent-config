@@ -32,6 +32,7 @@
               oxfmt
               statix
               unstable.woodpecker-cli
+              yamllint
             ])
             ++
               map

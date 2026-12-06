@@ -25,7 +25,6 @@
     taplo = "pkgs.taplo";
     woodpecker-cli = "pkgs.woodpecker-cli";
     ansible-lint = "pkgs.ansible-lint";
-    yamllint = "pkgs.yamllint";
   };
 
   rust-overlay-setup = ''
@@ -99,7 +98,6 @@
                 stylua
                 taplo
                 woodpecker-cli
-                yamllint
               ]);
             };
           });

@@ -26,16 +26,6 @@ sh-fix:
         --extension sh \
         --exec shfmt --write
 
-# YAML - yamllint
-yaml-check:
-    fd \
-        --extension yaml \
-        --extension yml \
-        --hidden \
-        --exec yamllint \
-        --strict \
-        --config-file .yamllint.yaml
-
 # TOML - taplo
 toml-check:
     fd \
@@ -75,7 +65,6 @@ ansible-check:
 check:
     just rust-check
     just sh-check
-    just yaml-check
     just toml-check
 
 fix:

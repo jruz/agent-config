@@ -38,6 +38,12 @@ Packages live in [files/.tools/flake.nix](files/.tools/flake.nix).
 - `just markdown::check` belongs in the aggregate `check` recipe for the main shell.
 - `just markdown::fix` belongs in the aggregate `fix` recipe for the main shell.
 
+## YAML
+
+- Copy the [default config](files/.yamllint.yaml) to the project root for new setups.
+- Preserve the project's existing YAML lint rules.
+- Remove the YAML module from `.tools` for projects that do not need YAML linting.
+
 ## Verify
 
 - `just tools::fix` applies fixes.

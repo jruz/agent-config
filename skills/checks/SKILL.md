@@ -30,7 +30,6 @@ All templates are in this skill folder:
 | `justfile`           | All recipe templates                                            |
 | `Cargo.toml`         | Rust linting configuration (`[lints]` table) — see `rust` skill |
 | `nu-lint.toml`       | Nushell linting — see Skill(nushell)                            |
-| `yamllint.yaml`      | YAML linting                                                    |
 | `flake-snippets.nix` | Nix flake input and package references                          |
 
 ## Tool Reference
@@ -44,7 +43,6 @@ All templates are in this skill folder:
 | Ansible  | ansible-lint          | `pkgs.ansible-lint`                          | None                                |
 | Nix      | statix/deadnix/nixfmt | `pkgs.statix`, `pkgs.deadnix`, `pkgs.nixfmt` | None                                |
 | Shell    | shellcheck/shfmt      | `pkgs.shellcheck`, `pkgs.shfmt`              | None                                |
-| YAML     | yamllint              | `pkgs.yamllint`                              | `.yamllint.yaml`                    |
 | TOML     | taplo                 | `pkgs.taplo`                                 | None                                |
 | Lua      | selene/stylua         | `pkgs.selene`, `pkgs.stylua`                 | None                                |
 | SQL      | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
@@ -57,6 +55,10 @@ Follow the [Next.js Stylelint setup](../nextjs/SETUP.md#stylelint) for the share
 ### Markdown
 
 Follow the [Tools skill](../tools/SKILL.md#markdown) for the shared Markdown recipes.
+
+### YAML
+
+Follow the [Tools skill](../tools/SKILL.md#yaml) for local YAML linting.
 
 ### Nix
 
