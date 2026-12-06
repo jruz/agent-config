@@ -27,21 +27,6 @@ md-fix:
 
 # Nushell - see nushell skill for recipes
 
-# Nix - statix/deadnix/nixfmt
-nix-check:
-    fd \
-        --extension nix \
-        --exec nixfmt --check
-    statix check .
-    deadnix --fail .
-
-nix-fix:
-    fd \
-        --extension nix \
-        --exec nixfmt
-    statix fix .
-    deadnix --edit .
-
 # Shell - shellcheck/shfmt
 sh-check:
     fd \
@@ -113,7 +98,6 @@ ansible-check:
 check:
     just js-check
     just rust-check
-    just nix-check
     just sh-check
     just yaml-check
     just toml-check
@@ -121,6 +105,5 @@ check:
 fix:
     just js-fix
     just rust-fix
-    just nix-fix
     just sh-fix
     just toml-fix

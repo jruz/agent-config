@@ -1,5 +1,6 @@
 mod ts '.just/ts.just'
 mod bun '.just/bun.just'
+mod nix '.just/nix.just'
 mod nushell '.just/nushell.just'
 
 mod tools '.just/tools.just'
@@ -15,7 +16,7 @@ setup:
 
 fix:
     just parallel \
-        nix-fix \
+        nix::fix \
         nushell::fix \
         ts::fix \
         md-fix
@@ -23,7 +24,7 @@ fix:
 check:
     just parallel \
         ci-check \
-        nix-check \
+        nix::check \
         nushell::check \
         ts::check \
         md-check
@@ -80,27 +81,6 @@ md-check:
 
 md-fix:
     sandbox pnpm exec markdownlint-cli2 --fix "**/*.md"
-
-nix-check:
-    just parallel nix-nixfmt-check nix-statix-check nix-deadnix-check
-
-nix-nixfmt-check:
-    fd \
-        --extension nix \
-        --exec nixfmt --check
-
-nix-statix-check:
-    statix check .
-
-nix-deadnix-check:
-    deadnix --fail .
-
-nix-fix:
-    fd \
-        --extension nix \
-        --exec nixfmt
-    statix fix .
-    deadnix --edit .
 
 claude-migrate OLD_PATH NEW_PATH:
     bun scripts/migrate-project.ts {{ OLD_PATH }} {{ NEW_PATH }}

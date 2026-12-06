@@ -56,6 +56,10 @@ All templates are in this skill folder:
 | SQL            | sqlx                  | `pkgs.sqlx-cli`                              | None                                |
 | CI             | woodpecker-cli        | `pkgs.woodpecker-cli`                        | None                                |
 
+### Nix
+
+Follow the [Nix skill](../nix/SKILL.md) for the shared check and fix module.
+
 ### Nushell
 
 For nu-lint package definition, `nu-lint.toml` configuration, `nu-lint.nix` devenv module, and justfile recipes, see Skill(nushell).

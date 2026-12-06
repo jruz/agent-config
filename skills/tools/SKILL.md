@@ -13,7 +13,7 @@ Packages live in [files/.tools/flake.nix](files/.tools/flake.nix).
 - Review the project's development shell and checks.
 - Propose which tools should stay in the main shell and which should go in `.tools/`.
 - Ask the user to confirm the split before adding or moving tools.
-- Copy `files/.tools/` into the project root, including its lockfile.
+- Copy `files/.tools/` into the project root with `cp --recursive --dereference`.
 - Copy [files/.just/tools.just](files/.just/tools.just) into `.just/tools.just`.
 - Add `mod tools '.just/tools.just'` to the root justfile.
 - Copy [the shared Nushell test runner](../nushell/files/scripts/nushell-test.nu) to `scripts/nushell-test.nu`.
