@@ -20,9 +20,13 @@ The template's `template.json` assigns synced paths to these modes:
 ### package.json
 
 - The template manages `scripts`, `dependencies`, `devDependencies`, `engines`, `private`, and `type`.
-- Inside those sections, packages and scripts the template defines get the template's version.
-- Packages and scripts you added yourself are kept.
-- Packages and scripts the template stops defining are removed.
+- Existing versions in `dependencies`, `devDependencies`, and `engines` are kept.
+- Differences in those versions are not reported as drift.
+- Missing entries get the template's values.
+- Shared scripts get the template's values.
+- Entries you added yourself are kept.
+- An entry from the recorded template revision is removed if the current template still defines the section but no longer defines that entry.
+- If the current template drops an entire section, the project keeps that section intact.
 - Everything else, such as `name` and `version`, is yours.
 
 ### Cargo.toml
@@ -83,16 +87,13 @@ To manage a synced file manually, add its path to the project's `review` array i
 
 `template-sync.json` records the template revision used as the project's baseline.
 
-1. Run `template-sync check` to see pending changes.
-2. Inspect `REVIEW` diffs and apply relevant changes manually.
-3. Run `template-sync pull --dry-run` to preview automatic changes.
+1. Run `template-sync check` to list affected files by status.
+2. Run `template-sync pull --dry-run` to preview automatic and upstream `REVIEW` diffs without writing files or advancing the revision.
+3. Apply relevant `REVIEW` changes manually.
 4. Run `template-sync pull`.
 5. Run `template-sync check` and confirm `in sync`.
 
-| Command                        | Review-file comparison                                   |
-| ------------------------------ | -------------------------------------------------------- |
-| `template-sync check`          | Recorded template revision → current template.           |
-| `template-sync check --review` | Local files → current template, including after pulling. |
+Run `template-sync check --review` for detailed comparisons of local review files against the current template, even after pulling.
 
 - Advancing the revision acknowledges review changes, including changes you chose to skip.
 - Review differences do not fail `check`.
