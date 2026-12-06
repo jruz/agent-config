@@ -1,6 +1,8 @@
 #!/usr/bin/env -S nu --stdin
 
-def main [action: string]: any -> string {
+def main [
+    action: string # Window indicator action: thinking, question, or reset.
+]: any -> string {
     let name = (
         ^tmux display-message -p -t $env.TMUX_PANE '#{window_name}'
         | str replace --regex ' (✻|\?)$' ''

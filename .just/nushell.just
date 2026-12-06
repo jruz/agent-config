@@ -1,0 +1,1 @@
+../skills/nushell/files/.just/nushell.just

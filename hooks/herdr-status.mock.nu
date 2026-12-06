@@ -2,7 +2,9 @@
 
 use std/log
 
-def --wrapped main [...args: string]: nothing -> nothing {
+def --wrapped main [
+    ...args: string # Arguments passed to the mock ps command.
+]: nothing -> nothing {
     if $env.HERDR_TEST_MODE == 'failure' {
         log error 'synthetic-ps-failure'
         exit 7
