@@ -6,8 +6,8 @@
     "enabled": false
   },
   "enabledModels": [
+    "openai-codex/gpt-6.1-sol:medium",
     "openai-codex/gpt-6.1-terra:high",
-    "openai-codex/gpt-6.2-sol:medium",
     "openai-codex/gpt-6.2-astra:medium",
     "anthropic/claude-opus-5-5:medium",
     "deepseek/deepseek-flash:medium"
@@ -30,6 +30,7 @@
     "~/dev/projects/pi-extensions/extensions/woodpecker/index.ts"
   ],
   "hideThinkingBlock": true,
+  "deviceId": "1304d05f-de34-4877-b956-61188ab81b7a",
   "warnings": {
     "anthropicExtraUsage": false
   }

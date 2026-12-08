@@ -1,12 +1,12 @@
 {
   "worker": {
     "provider": "openai-codex",
-    "model": "gpt-6.2-sol",
+    "model": "gpt-6.1-sol",
     "thinkingLevel": "medium"
   },
   "reviewer": {
     "provider": "openai-codex",
-    "model": "gpt-6.2-sol",
+    "model": "gpt-6.1-sol",
     "thinkingLevel": "medium"
   }
 }
