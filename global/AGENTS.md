@@ -8,11 +8,14 @@
 - Before saving or sending text, cut what the intended reader already knows.
 - Research first and ask only when stuck.
 - Run commands yourself rather than asking the user to run them.
-- Present one decision at a time, with a Before, After, Impact structure
+- Get the approval before the phase implementation, stopping is not allowed till completion.
+- If you wnat to aknowledge input, doit and include the next question or start working immediately
+- Dont stop till the task is finished, if you wnat to report something send the message but resume your work till it's finished.
 - Prefer bullet points over paragraphs.
 - `just check`, `just test`, and `slop-detector` must run on background batch.
 - if you are asked a question while working, reply and continue working
 - when using messenger keep the messages to a minimum to not waste usage
+- never create docs
 
 ## environment and secrets
 
