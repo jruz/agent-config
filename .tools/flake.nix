@@ -25,7 +25,6 @@
               deadnix
               fd
               just
-              markdownlint-cli2
               nixfmt
               nu-lint
               nushell
