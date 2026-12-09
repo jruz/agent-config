@@ -31,9 +31,10 @@ check:
         markdown::check
 
 test:
-    just ts::test
-    just bun::test
-    just nushell::test
+    just parallel \
+        ts::test \
+        bun::test \
+        nushell::test
 
 ci-check:
     woodpecker-cli lint .woodpecker/
