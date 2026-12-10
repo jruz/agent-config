@@ -119,6 +119,7 @@
       "Bash(zellij list-sessions:*)",
       "Read(**/.ssh/config)",
       "Skill(axum)",
+      "Skill(agent-sessions)",
       "Skill(bb)",
       "Skill(checks)",
       "Skill(chrome)",
