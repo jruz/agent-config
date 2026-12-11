@@ -6,9 +6,8 @@
     "enabled": false
   },
   "enabledModels": [
-    "openai-codex/gpt-6.1-sol:medium",
     "openai-codex/gpt-6.1-terra:high",
-    "openai-codex/gpt-6.2-astra:medium",
+    "openai-codex/gpt-6.1-sol:medium",
     "anthropic/claude-opus-5-5:medium",
     "deepseek/deepseek-flash:medium"
   ],

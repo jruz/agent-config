@@ -7,6 +7,6 @@
   "reviewer": {
     "provider": "openai-codex",
     "model": "gpt-6.1-sol",
-    "thinkingLevel": "high"
+    "thinkingLevel": "medium"
   }
 }

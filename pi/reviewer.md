@@ -15,10 +15,10 @@ Look for :
 - Poor separation of concerns
 - Code changed thiking about lines and not about the whole module leaving poor style
 - Complexity as in too nested code or too many steps
-- Validation that should be leveraging a the type system
+- Validation that should be leveraging a the type system or a library
 - Not using enums
 - Non functional patterns
-- Non idiomtic code
+- Non idiomatic code
 - Not following existing patterns
 - Duplicating work and not thinking about the big picture
 
