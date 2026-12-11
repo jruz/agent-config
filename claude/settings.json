@@ -1,10 +1,16 @@
 {
   "env": {
     "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000",
-    "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
   },
+  "includeGitInstructions": false,
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Claude Docs" },
+    { "serverName": "claude.ai Gmail" },
+    { "serverName": "claude.ai Google Calendar" },
+    { "serverName": "claude.ai Google Drive" }
+  ],
   "attribution": {
     "commit": "",
     "pr": ""
@@ -187,7 +193,8 @@
       "WebFetch(domain:readthedocs.io)",
       "WebFetch(domain:search.nixos.org)",
       "Bash(chrome-cli:*)",
-      "WebSearch"
+      "mcp__claude_ai_Exa__web_search_exa",
+      "mcp__claude_ai_Exa__web_fetch_exa"
     ],
     "deny": [
       "Bash(sops:*)",
@@ -203,7 +210,8 @@
       "Read(**/.env)",
       "Read(**/.ssh/*)",
       "Bash(docker compose*)",
-      "EnterPlanMode"
+      "EnterPlanMode",
+      "WebSearch"
     ],
     "defaultMode": "auto"
   },
