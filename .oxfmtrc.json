@@ -12,6 +12,7 @@
     "pnpm-lock.yaml",
     "target/",
     "tmp/",
+    "pi/skills/",
     "skills/.system/",
     "skills/synced/"
   ]

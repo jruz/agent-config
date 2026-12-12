@@ -15,5 +15,5 @@
     "tsBuildInfoFile": "node_modules/.cache/tsc/tsbuildinfo"
   },
   "include": ["**/*", ".oxlint/**/*.ts"],
-  "exclude": ["node_modules", "target", "skills/synced"]
+  "exclude": ["node_modules", "target", "pi/skills", "skills/synced"]
 }

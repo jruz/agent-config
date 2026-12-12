@@ -5,6 +5,7 @@
     "dist/",
     "node_modules/",
     "target/",
+    "pi/skills/",
     "skills/.system/",
     "skills/synced/"
   ]

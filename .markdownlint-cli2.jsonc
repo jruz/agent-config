@@ -10,4 +10,5 @@
     "MD060": false,
   },
   "gitignore": true,
+  "ignores": ["pi/AGENTS.md", "pi/agent-config-hooks/**", "pi/skills/**"],
 }

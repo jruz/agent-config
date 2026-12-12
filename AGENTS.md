@@ -14,10 +14,10 @@ This repository is the source of truth for shared Pi, Claude Code, and Codex con
 
 - `pi/settings.json` — global settings, favorite models, and the selected theme
 - `pi/keybindings.json` — global keybindings
-- `pi/themes/` — global themes, linked as `~/.pi/agent/themes`
+- `pi/themes/` — global themes
 - `pi/prompts/` — global prompts
 - `~/dev/projects/pi-extensions` — global extensions, explicitly listed in `pi/settings.json`
-- `just link-pi` — link Pi configuration and shared hooks
+- [Pi setup](README.md#pi-setup) — link Pi configuration
 
 ## Codex
 

@@ -45,19 +45,7 @@ link:
     just link-pi
 
 link-pi:
-    mkdir --parents ~/.pi/agent
-    ln -sfnT "{{ root }}/pi/themes" ~/.pi/agent/themes
-    rm --force ~/.pi/agent/hooks
-    ln -sfnT {{ root }}/pi/settings.json ~/.pi/agent/settings.json
-    ln -sfnT {{ root }}/pi/subagents.json ~/.pi/agent/subagents.json
-    ln -sfnT "{{ root }}/pi/reviewer.md" ~/.pi/agent/reviewer.md
-    ln -sfnT {{ root }}/pi/keybindings.json ~/.pi/agent/keybindings.json
-    ln -sfnT {{ root }}/pi/mcp.json ~/.pi/agent/mcp.json
-    ln -sfnT {{ root }}/pi/models.json ~/.pi/agent/models.json
-    ln -sfnT {{ root }}/pi/prompts ~/.pi/agent/prompts
-    ln -sfnT {{ root }}/global/AGENTS.md ~/.pi/agent/AGENTS.md
-    ln -sfnT {{ root }}/skills ~/.pi/agent/skills
-    ln -sfnT {{ root }}/hooks ~/.pi/agent/agent-config-hooks
+    stow --target ~/.pi/agent pi
 
 link-codex:
     mkdir --parents ~/.codex ~/.agents

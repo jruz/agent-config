@@ -33,6 +33,7 @@
           ripgrep
           sandbox
           statix
+          stow
           woodpecker-cli
         ];
       in
