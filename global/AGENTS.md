@@ -32,11 +32,12 @@
 
 ## execution safety
 
-- Run package managers and code that may execute third-party dependencies through `sandbox`.
+- Swift Package Manager and native Swift builds and tests may run outside `sandbox` with approved dependencies.
+- Run all other package managers and code that may execute third-party dependencies through `sandbox`.
 - Apply this rule to npm, pnpm, Yarn, Bun, Python package tooling, Cargo, and similar tools.
-- only code that has no external dependencies might be allowed to run unsanboxed.
+- Code without external dependencies may run directly.
 - regular cli tools either from the system or from the flake can be run directly.
-- If a required package manager is unavailable inside `sandbox`, report the blocker rather than running it unsandboxed.
+- If a package manager that requires `sandbox` is unavailable there, report the blocker rather than running it unsandboxed.
 - Put disposable scripts in the project's ignored `./tmp/` run them with `sandbox bun ./tmp/file.ts`
 - Remove disposable scripts when done.
 
