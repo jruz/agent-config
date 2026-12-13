@@ -277,7 +277,7 @@ def run-sandbox [request: record]: record -> nothing {
     let project = $in
     let root = $project.root
     let config = $project.config
-    let relative = ($env.PWD | path relative-to $root)
+    let relative = ($env.PWD | path expand | path relative-to $root)
     let runtime = (runtime-of $request.command)
     let image = (runtime-image $root $runtime)
     let caches = (cache-dirs $runtime | create-dirs)

@@ -235,11 +235,25 @@ def test-sandbox-bun-uses-hardened-container-arguments []: nothing -> nothing {
     assert ('/tmp:exec' in $run)
     assert (($root | path join home) in $run)
     assert ($"HOME=($root | path join home)" in $run)
-    assert ($"type=bind,src=($root | path join project),dst=/app" in $run)
+    assert ($"type=bind,src=($root | path join project | path expand),dst=/app" in $run)
     assert ('/app/' in $run)
     assert ('TMPDIR=/tmp' in $run)
     assert not ('--tty' in $run)
     assert not ($run | any {|arg| $arg =~ 'NU_SANDBOX_TEST_NOT_FORWARDED' })
+    rm --permanent --recursive $root
+}
+def test-sandbox-resolves-symlinked-working-directory []: nothing -> nothing {
+    let root = fixture
+    let project = $root | path join project
+    let repo = $root | path join repo
+    mv $project $repo
+    let nested = $repo | path join packages web
+    mkdir $nested
+    ^ln -s $nested $project
+    let result = $READY | invoke $root [bun --version]
+    assert equal $result.exit_code 0 $result.stderr
+    let run = calls $root | last | get args
+    assert ('/app/packages/web' in $run)
     rm --permanent --recursive $root
 }
 def test-sandbox-node-uses-cached-image-and-pnpm-caches []: nothing -> nothing {
