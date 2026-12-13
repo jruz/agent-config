@@ -1,45 +1,51 @@
 # rules
 
-- Keep explanations concise.
-- Lead with the rule or next action.
-- Give each sentence one main point.
-- Split instructions the reader can follow independently.
-- Name familiar tools and methods without explaining how they work.
-- Before saving or sending text, cut what the intended reader already knows.
-- Research first and ask only when stuck.
-- Run commands yourself rather than asking the user to run them.
-- Get the approval before the phase implementation, stopping is not allowed till completion.
+- Keep explanations concise
+- Never use emojis
+- Lead with the rule or next action
+- Give each sentence one main point
+- Split instructions the reader can follow independently
+- Name familiar tools and methods without explaining how they work
+- Before saving or sending text, cut what the intended reader already knows
+- Research first and ask only when stuck
+- Run commands yourself rather than asking the user to run them
+- Obtain user approval before implementing a plan
+- Follow the review mode in PLAN.md using Skill(plan-md)
+- Interactive phases require user approval before implementation and before committing
+- User approval of an unattended plan authorizes all agreed phases
+- Require independent reviewer agent approval before each unattended phase commit
+- Continue unattended until the plan is complete or blocked
 - If you wnat to aknowledge input, doit and include the next question or start working immediately
-- Dont stop till the task is finished, if you wnat to report something send the message but resume your work till it's finished.
-- Prefer bullet points over paragraphs.
-- `just check`, `just test`, and `slop-detector` must run on background batch.
+- Dont stop till the task is finished, if you wnat to report something send the message but resume your work till it's finished
+- Prefer bullet points over paragraphs
+- `just check`, `just test`, and `slop-detector` must run on background batch
 - if you are asked a question while working, reply and continue working
 - when using messenger keep the messages to a minimum to not waste usage
 - never create docs
 
 ## environment and secrets
 
-- Never inspect or expose plaintext secrets or dump environment variables.
-- Use project recipes and scripts that handle SOPS secrets internally without exposing their values.
-- Ask before changing secrets.
-- You may inspect encrypted files, key names, `.envrc`, public keys, and `~/.ssh/config`.
+- Never inspect or expose plaintext secrets or dump environment variables
+- Use project recipes and scripts that handle SOPS secrets internally without exposing their values
+- Ask before changing secrets
+- You may inspect encrypted files, key names, `.envrc`, public keys, and `~/.ssh/config`
 
 ## CI monitoring
 
-- Subscribe with `woodpecker_watch` after pushes or manual triggers.
-- Wait for watcher updates instead of polling.
-- Use the CLI for logs and diagnosis.
+- Subscribe with `woodpecker_watch` after pushes or manual triggers
+- Wait for watcher updates instead of polling
+- Use the CLI for logs and diagnosis
 
 ## execution safety
 
-- Swift Package Manager and native Swift builds and tests may run outside `sandbox` with approved dependencies.
-- Run all other package managers and code that may execute third-party dependencies through `sandbox`.
-- Apply this rule to npm, pnpm, Yarn, Bun, Python package tooling, Cargo, and similar tools.
-- Code without external dependencies may run directly.
-- regular cli tools either from the system or from the flake can be run directly.
-- If a package manager that requires `sandbox` is unavailable there, report the blocker rather than running it unsandboxed.
+- Swift Package Manager and native Swift builds and tests may run outside `sandbox` with approved dependencies
+- Run all other package managers and code that may execute third-party dependencies through `sandbox`
+- Apply this rule to npm, pnpm, Yarn, Bun, Python package tooling, Cargo, and similar tools
+- Code without external dependencies may run directly
+- regular cli tools either from the system or from the flake can be run directly
+- If a package manager that requires `sandbox` is unavailable there, report the blocker rather than running it unsandboxed
 - Put disposable scripts in the project's ignored `./tmp/` run them with `sandbox bun ./tmp/file.ts`
-- Remove disposable scripts when done.
+- Remove disposable scripts when done
 
 ## coding style
 
@@ -61,18 +67,21 @@
 
 ## testing
 
-- test modules through their public API only
-- never test private or internal functions directly
+- no unit tests, only integration tests verifying the public contract are required
 
 ## rust
 
 - bubble errors up with `?`
 - every module should have a thiserror enum
 - follow the module layout in Skill(rust)
-- Use `Result` for fallible operations.
-- Never convert a `Result` to `Option`.
+- Use `Result` for fallible operations
+- Never convert a `Result` to `Option`
 
 ## ui
+
+- Never block the UI while work is pending
+- Show the actual state. Never imply success before confirmation
+- Give immediate feedback next to the action that triggered the work
 
 - always verify visually what you did either with chrome-cli or vhs/tmux
 
@@ -87,8 +96,8 @@
 
 ## markdown
 
-- State instructions directly.
-- Never append caveats or exceptions.
+- State instructions directly
+- Never append caveats or exceptions
 - keep them short and focused
 - use references to files for context avoid mentioning information that can grow stale
 - one item per bullet, don't put multiple items separated by commas
@@ -103,15 +112,15 @@
 - long commands should be split into multiple lines
 - recipes without scripts should use regular just shell
 - inline recipe scripts should be written in nushell
-- Extract inline scripts longer than 10 lines into `scripts/`.
-- Choose the extracted script's language using the scripting rules below.
+- Extract inline scripts longer than 10 lines into `scripts/`
+- Choose the extracted script's language using the scripting rules below
 
 ## scripts
 
-- Use Nushell for scripts that orchestrate host tools and local files.
-- Use TypeScript with Bun for HTTP API workflows and logic that benefits from static types.
-- `just nushell::test` runs the Nushell script tests.
-- Test TypeScript scripts with `bun test`.
+- Use Nushell for scripts that orchestrate host tools and local files
+- Use TypeScript with Bun for HTTP API workflows and logic that benefits from static types
+- `just nushell::test` runs the Nushell script tests
+- Test TypeScript scripts with `bun test`
 
 ## commits
 
@@ -122,15 +131,15 @@
 
 ## plan
 
-- Always use `PLAN.md` for implementation work, even without a request.
+- Always use `PLAN.md` for implementation work, even without a request
 - be careful to no replace an existing plan
 - quick questions and read-only investigations don't need a plan
 - keep tasks short and clear with one action per todo
-- Update the plan as requirements change.
-- Only add new phases if the tasks are truly not in the same scope of the current phase.
-- Remove outdated tasks.
+- Update the plan as requirements change
+- Only add new phases if the tasks are truly not in the same scope of the current phase
+- Remove outdated tasks
 - mark tasks complete as soon as they're done
-- Record decisions in the relevant todos instead of separate logs or notes.
+- Record decisions in the relevant todos instead of separate logs or notes
 - keep the next step obvious
 - don't implement changes while we're still discussing them
 - PLAN.md should be git ignored
@@ -139,24 +148,31 @@
 - if need to add phases for current work shift the uncompleted phases
 - when user writes p: <issue>, means add that topic to the plan
 
+## subagents
+
+- when delegating work to multiple workers asign areas that wont have overlap
+- assign workers a complete domain not individual files, no micro management
+- keep the focus on the outcome and acceptance criteria not in the implementation
+- when asking for review, only reference the phase the system prompt contains the instructions
+
 ## tools
 
 - if there's a flake it's probably loaded already with .envrc and the tools you have access to are defined there
 - when running commands in another project, use `cd <dir> && nix develop . --command just <recipe>` so its flake tools are available
-- Prefer `codemode` for two or more independent reads or searches.
-- Use `Promise.allSettled` to preserve successful results and report failed calls.
-- Return only relevant excerpts with file paths and line numbers.
-- Use `background.start_batch` for independent finite jobs.
-- Set `notify_on_exit: true` for single finite background jobs.
-- Wait for completion notifications before checking background job results.
-- Never poll background jobs for status, you will get notified automatically.
-- `just playwright`, `just watch`, and `just install` must run in the background.
-- `just playwright` only run it at the end of a phase to save time.
-- Verify the flake builds after changing it.
-- Ask the user to reload the shell to make updated tools available.
+- Prefer `codemode` for two or more independent reads or searches
+- Use `Promise.allSettled` to preserve successful results and report failed calls
+- Return only relevant excerpts with file paths and line numbers
+- Use `background.start_batch` for independent finite jobs
+- Set `notify_on_exit: true` for single finite background jobs
+- Wait for completion notifications before checking background job results
+- Never poll background jobs for status, you will get notified automatically
+- `just playwright`, `just watch`, and `just install` must run in the background
+- `just playwright` only run it at the end of a phase to save time
+- Verify the flake builds after changing it
+- Ask the user to reload the shell to make updated tools available
 - use ripgrep (rg) instead of grep for searching
 - use fd instead of find for finding files
-- Use the package manager to add the latest dependency version instead of editing manifest files by hand.
+- Use the package manager to add the latest dependency version instead of editing manifest files by hand
 - never run multiple Bash commands in a single line, execute them one at a time so each can be easily reviewed
 - always pull with rebase
 - if after a pull you get told to run a command by the hook, run it
