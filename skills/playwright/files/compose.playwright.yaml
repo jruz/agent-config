@@ -1,0 +1,28 @@
+runtime: podman
+
+services:
+  web:
+    docker:
+      build:
+        context: .
+        args: [REVISION, NODE_VERSION, PNPM_VERSION]
+    healthcheck:
+      test: [wget, --no-verbose, --tries=1, --spider, "http://127.0.0.1:8080/"]
+      interval_secs: 2
+      timeout_secs: 30
+
+  playwright:
+    docker:
+      build:
+        context: .
+        dockerfile: Dockerfile.playwright
+        args: [NODE_VERSION, PNPM_VERSION, PLAYWRIGHT_VERSION]
+      run:
+        volume:
+          - "./playwright/screenshots:/app/playwright/screenshots"
+          - "./test-results:/app/test-results"
+    command: [pnpm, exec, playwright, test, "...${PLAYWRIGHT_ARGS}"]
+    environment:
+      APP_HOSTNAME: "web"
+      APP_PORT: "8080"
+    depends_on: [web]

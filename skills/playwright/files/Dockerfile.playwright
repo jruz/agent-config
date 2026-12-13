@@ -1,0 +1,24 @@
+ARG NODE_VERSION
+FROM docker.io/library/node:${NODE_VERSION}-slim
+
+ARG PNPM_VERSION
+RUN --mount=type=cache,target=/root/.npm \
+    npm install --global pnpm@${PNPM_VERSION}
+
+WORKDIR /app
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+
+ARG PLAYWRIGHT_VERSION
+RUN --mount=type=cache,target=/root/.npm \
+    --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
+    npx --yes playwright@${PLAYWRIGHT_VERSION} install --with-deps chromium
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts
+
+COPY playwright.config.ts ./
+COPY playwright/ playwright/
+
+CMD ["pnpm", "exec", "playwright", "test"]
