@@ -2,7 +2,7 @@
   description = "Mermaid diagrams - merge into project flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
     flake-utils.url = "github:numtide/flake-utils";
   };
 

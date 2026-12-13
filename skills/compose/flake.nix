@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     flake-utils.url = "github:numtide/flake-utils";
     composeSrc.url = "git+https://codeberg.org/jruz/compose.git?ref=refs/tags/v0.5.0";
   };

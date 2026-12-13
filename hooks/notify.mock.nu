@@ -34,6 +34,6 @@ def --wrapped main [
         }
         _ => null
     }
-    let code = $env | get --optional $"HOOK_TEST_($command | str upcase | str replace --all '-' '_')_EXIT"
+    let code = $env | get --optional $"HOOK_TEST_($command | str uppercase | str replace --all '-' '_')_EXIT"
     if $code != null { exit ($code | into int) }
 }

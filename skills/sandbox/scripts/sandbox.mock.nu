@@ -3,7 +3,7 @@ use std/log
 # Record Docker calls without starting containers.
 def --wrapped main [
     ...args: string # Docker arguments to record.
-]: nothing -> nothing {
+]: [nothing -> nothing, string -> nothing] {
     let input = if $args.0 == 'build' { $in | collect } else { null }
     {
         args: $args
