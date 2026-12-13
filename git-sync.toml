@@ -1,0 +1,13 @@
+interval_seconds = 600
+
+[[actions]]
+paths = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+command = "just ts::install"
+
+[[actions]]
+paths = ["pi/**"]
+command = "just link-pi"
+
+[[actions]]
+paths = ["codex/config.shared.toml"]
+command = "just codex-config-sync"
