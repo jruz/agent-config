@@ -80,7 +80,8 @@
 ## ui
 
 - Never block the UI while work is pending
-- Show the actual state. Never imply success before confirmation
+- Show the actual state
+- Never imply success before confirmation
 - Give immediate feedback next to the action that triggered the work
 
 - always verify visually what you did either with chrome-cli or vhs/tmux

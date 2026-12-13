@@ -8,7 +8,7 @@ Skills and config files for Pi, Codex, and Claude Code.
 ## Pi setup
 
 - Create `~/.pi/agent` before the first run.
-- Run `just link-pi` to link the configuration with GNU Stow.
+- `just link-pi` links the configuration with GNU Stow.
 
 ## Related Projects
 
