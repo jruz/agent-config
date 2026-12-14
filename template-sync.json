@@ -1,5 +1,5 @@
 {
   "review": [".oxfmtrc.json", "flake.nix"],
-  "revision": "ac98bee8d94a45dd8d258ce8b91973f62d74677a",
+  "revision": "e05935fc31ee5e10549ca5a7127fdc726ad99838",
   "template": "jruz/template-ts"
 }
