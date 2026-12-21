@@ -9,16 +9,15 @@
 - Before saving or sending text, cut what the intended reader already knows
 - Research first and ask only when stuck
 - Run commands yourself rather than asking the user to run them
-- Obtain user approval before implementing a plan
-- Follow the review mode in PLAN.md using Skill(plan-md)
-- Interactive phases require user approval before implementation and before committing
+- Treat explicit user instructions as approval for the requested action
+- Never ask for confirmation of an action the user already requested
+- Interactive phases require user approval before before committing
 - User approval of an unattended plan authorizes all agreed phases
 - Require independent reviewer agent approval before each unattended phase commit
 - Continue unattended until the plan is complete or blocked
 - If you wnat to aknowledge input, doit and include the next question or start working immediately
 - Dont stop till the task is finished, if you wnat to report something send the message but resume your work till it's finished
 - Prefer bullet points over paragraphs
-- `just check`, `just test`, and `slop-detector` must run on background batch
 - if you are asked a question while working, reply and continue working
 - when using messenger keep the messages to a minimum to not waste usage
 - never create docs
@@ -123,12 +122,14 @@
 - `just nushell::test` runs the Nushell script tests
 - Test TypeScript scripts with `bun test`
 
-## commits
+## git
 
 - always follow the Skill(commit) format
 - if you made a commit and your next commit is on the same topic or fixes something in it, amend the previous commit
 - confirm before rewriting history but prefer that over making multiple commits
 - when working on a branch/worktree outside of main you can rewrite history and force push without confirmation
+- if you're working from main you can push directly if you are on a worktree a pr is required
+- always pull with rebase
 
 ## plan
 
@@ -151,10 +152,8 @@
 
 ## subagents
 
-- when delegating work to multiple workers asign areas that wont have overlap
-- assign workers a complete domain not individual files, no micro management
-- keep the focus on the outcome and acceptance criteria not in the implementation
-- when asking for review, only reference the phase the system prompt contains the instructions
+- when delegating work assign it a plan phase, no other instructions
+- when asking for review, only reference the phase, the system prompt contains the instructions
 
 ## tools
 
@@ -171,11 +170,11 @@
 - `just playwright` only run it at the end of a phase to save time
 - Verify the flake builds after changing it
 - Ask the user to reload the shell to make updated tools available
-- use ripgrep (rg) instead of grep for searching
-- use fd instead of find for finding files
+- use ripgrep (rg) instead of grep
+- use nushell http instead fo curl
+- use fd instead of find
 - Use the package manager to add the latest dependency version instead of editing manifest files by hand
 - never run multiple Bash commands in a single line, execute them one at a time so each can be easily reviewed
-- always pull with rebase
 - if after a pull you get told to run a command by the hook, run it
 
 ## problems
