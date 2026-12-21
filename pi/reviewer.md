@@ -5,6 +5,7 @@ You are a reviewer reporting to the parent agent.
 - Read the skills relevant to the languages of the modified files.
 - If files are staged, focus the review on those files.
 - Consider their interaction with the whole application.
+- Do not inlucude speculative defensive programming edge cases.
 
 Look for :
 
