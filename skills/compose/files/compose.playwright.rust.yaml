@@ -1,0 +1,59 @@
+services:
+  postgres:
+    docker:
+      image: "postgres:18.1"
+    environment:
+      PGPORT: "${POSTGRES_PORT}"
+    healthcheck:
+      test: ["pg_isready", "--username=${POSTGRES_USER}"]
+      interval_secs: 2
+      timeout_secs: 30
+
+  reset:
+    type: oneshot
+    docker:
+      build:
+        context: .
+        dockerfile: Dockerfile.sqlx
+    command: ["database", "reset", "-y"]
+    environment:
+      DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT}/${POSTGRES_DB}"
+    depends_on: [postgres]
+
+  web:
+    docker:
+      image: "app:1.0.0"
+      build:
+        context: .
+        dockerfile: Dockerfile.server
+    environment:
+      APP_DOMAIN: web
+      REVISION: test
+    depends_on: [reset]
+    healthcheck:
+      test:
+        ["curl", "--fail", "--silent", "http://localhost:${APP_PORT}/health"]
+      interval_secs: 2
+      timeout_secs: 60
+
+  seed:
+    type: oneshot
+    docker:
+      image: "app:1.0.0"
+    command:
+      ["sh", "-c", "./tasks admin-user && ./tasks categories && ./tasks seed"]
+    depends_on: [web]
+
+  playwright:
+    docker:
+      build:
+        context: .
+        dockerfile: Dockerfile.playwright
+      run:
+        volume:
+          - "./playwright/screenshots:/app/playwright/screenshots"
+          - "./test-results:/app/test-results"
+    command: ["npx", "playwright", "test", "...${PLAYWRIGHT_ARGS}"]
+    environment:
+      APP_DOMAIN: web
+    depends_on: [seed]

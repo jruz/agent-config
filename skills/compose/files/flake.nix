@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     flake-utils.url = "github:numtide/flake-utils";
-    composeSrc.url = "git+https://codeberg.org/jruz/compose.git?ref=refs/tags/v0.5.0";
+    composeSrc.url = "github:jruz/compose/v0.6.0";
   };
 
   outputs =
@@ -15,17 +15,21 @@
     flake-utils.lib.eachDefaultSystem (
       system:
       let
-        pkgs = import nixpkgs { inherit system; };
+        pkgs = nixpkgs.legacyPackages.${system};
         compose = composeSrc.packages.${system}.default;
       in
       {
         devShells.default = pkgs.mkShell {
-          buildInputs = [
+          packages = [
             compose
           ];
 
           shellHook = ''
-            echo "compose  ${compose.version}"
+            echo ""
+            echo "  Development Shell"
+            echo "  ─────────────────"
+            echo "  nixpkgs      ${pkgs.lib.trivial.release}"
+            echo "  compose      ${compose.version}"
             echo ""
           '';
         };

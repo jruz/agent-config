@@ -1,6 +1,6 @@
 ---
 name: compose
-description: Orchestrate dev processes with compose. Use when adding process orchestration, health checks, or dev workflows.
+description: Orchestrate dev processes with compose. Use when adding dev workflows, health checks, Playwright workflows, or per-worktree LAN HTTPS through Minisforum Traefik.
 ---
 
 # Compose
@@ -9,138 +9,73 @@ Process orchestrator for dev and CI workflows. Runs local processes or docker co
 
 ## Installation
 
-See `flake.nix` in this skill directory for a nix flake example.
+See [files/flake.nix](files/flake.nix) for a nix flake example.
 
 ## Commands
 
+- `compose version` — show version and build metadata
+- `compose ls --runtime <docker|podman>` — list labeled runs without loading a config.
+- `compose ls` uses Docker by default.
+- `compose cleanup <run> [--runtime docker|podman] [--dry-run]` — remove a labeled run without loading a config.
 - `compose up --config <file>` — start all processes, stop when any exits
-- `compose run --config <file>` — start all processes, stop when the last dependency chain completes
+- `compose run --config <file>` — stop when the final service exits
+- Keep the final `run` service as `type: service` or omit its type.
 - `compose run --config <file> --env-file <file>` — same but load env vars from file
+
+## Runs
+
+- `compose ls` lists runs and config paths without needing a config.
+- Confirm the run has stopped before cleanup.
+- Lock status is local.
+
+## Cleanup
+
+```sh
+compose ls
+compose cleanup <run> --dry-run
+compose cleanup <run>
+```
+
+- Copy the full `run:` value from `compose ls` as `<run>`.
+- Cleanup force-removes the run's labeled containers and networks without needing a config.
+- Images, volumes, and unlabeled resources are preserved.
+- Both commands default to Docker.
+- Use `--runtime podman` for Podman.
 
 ## Config Files
 
-### compose.dev.yaml
+The YAML files are the source of truth for workflows. Copy and adapt the file that matches the project. Projects should name the selected Playwright workflow `compose.playwright.yaml`:
 
-Local dev workflow. Processes run directly on the host.
+- [`compose.dev.yaml`](files/compose.dev.yaml): local development processes
 
-```yaml
-processes:
-  postgres:
-    command: just env-kill-ports pg-start
-    health:
-      command: just pg-ready
-      interval_secs: 2
-      timeout_secs: 10
+- [`compose.db.yaml`](files/compose.db.yaml): one-off database tasks
 
-  frontend:
-    command: just frontend-build frontend-watch
-    depends_on: [postgres]
+- [`compose.test.yaml`](files/compose.test.yaml): Rust tests with a database
 
-  server:
-    command: just sqlx-reset rust-watch
-    depends_on: [postgres]
-```
+- [`compose.playwright.rust.yaml`](files/compose.playwright.rust.yaml): Rust Playwright tests with database reset and seed steps
+- [`compose.playwright.next.yaml`](files/compose.playwright.next.yaml): Next.js or frontend Playwright tests
+- [`Dockerfile.playwright.next`](files/Dockerfile.playwright.next): Playwright test container
 
-### compose.db.yaml
+Copy the matching Compose file as `compose.playwright.yaml`. Copy the Dockerfile as `Dockerfile.playwright`.
 
-Run a one-off database task.
+Projects using the Playwright container SHALL pin `@playwright/test` to the Playwright version in the image tag, not the Nix version.
 
-```yaml
-processes:
-  postgres:
-    command: just env-kill-ports pg-start
-    health:
-      command: just pg-ready
-      interval_secs: 2
-      timeout_secs: 10
+## Minisforum LAN debugging
 
-  task:
-    command: just db-run-args
-    depends_on: [postgres]
-```
+- Assign a unique `APP_PORT` to each worktree using the [env skill](../env/SKILL.md).
+- Use `<app>.dev.mini` for the main checkout and `<worktree>-<app>.dev.mini` for other worktrees.
+- Keep one DNS label before `.dev.mini` so the wildcard certificate covers it.
+- Publish only the frontend port as `127.0.0.1:${APP_PORT}:${APP_PORT}`.
+- Keep backend services on the Compose network.
+- `just watch` writes a checkout-specific route under `/run/traefik-dev` before starting Compose.
+- Match the checkout hostname on Traefik's TLS `web` entry point.
+- Forward to `http://127.0.0.1:$APP_PORT` using checkout-specific router and service names.
+- Set the app's browser origin to `https://<hostname>`.
+- Configure the dev server to accept that hostname.
+- Overwrite the route on startup instead of relying on a shutdown hook.
+- Expect Traefik to return `502` while the backend is offline.
 
-### compose.test.yaml
-
-Run rust tests with a database.
-
-```yaml
-processes:
-  postgres:
-    command: just env-kill-ports pg-start
-    health:
-      command: just pg-ready
-      interval_secs: 2
-      timeout_secs: 10
-
-  rust-test:
-    command: just sqlx-reset rust-test-run
-    depends_on: [postgres]
-```
-
-### compose.playwright.yaml
-
-Playwright E2E tests running entirely in docker containers.
-
-```yaml
-shell: bash
-processes:
-  postgres:
-    docker:
-      image: "postgres:18.1"
-    env:
-      PGPORT: "61001"
-    health:
-      command: "pg_isready --username=${POSTGRES_USER}"
-      interval_secs: 2
-      timeout_secs: 30
-
-  reset:
-    type: oneshot
-    docker:
-      build: .
-      dockerfile: Dockerfile.sqlx
-    command: "database reset -y"
-    env:
-      DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:${POSTGRES_PORT}/${POSTGRES_DB}"
-    depends_on:
-      - postgres
-
-  web:
-    docker:
-      build: .
-      dockerfile: Dockerfile.server
-    env:
-      APP_DOMAIN: web
-      REVISION: test
-    depends_on:
-      - reset
-    health:
-      command: "curl --fail --silent http://localhost:${APP_PORT}/health"
-      interval_secs: 2
-      timeout_secs: 60
-
-  seed:
-    type: oneshot
-    docker:
-      image: web
-    exec:
-      ["sh", "-c", "./tasks admin-user && ./tasks categories && ./tasks seed"]
-    depends_on:
-      - web
-
-  playwright:
-    docker:
-      build: .
-      dockerfile: Dockerfile.playwright
-      volumes:
-        - "./playwright/screenshots:/app/playwright/screenshots"
-        - "./test-results:/app/test-results"
-    exec: ["sh", "-c", "npx playwright test $PLAYWRIGHT_ARGS"]
-    env:
-      APP_DOMAIN: web
-    depends_on:
-      - seed
-```
+`/run` clears on reboot. For LAN debugging, open the HTTPS URL from a device using Minisforum DNS and the trusted `.mini` CA. Verify HMR through that URL.
 
 ## Playwright Hostnames
 
@@ -164,41 +99,36 @@ runtime: podman
 
 Values: `docker` (default), `podman`.
 
-### shell
-
-Optional top-level field. Sets the shell used for exec processes and shell health checks.
-
-```yaml
-shell: bash
-```
-
-Default: `sh`.
-
 ### type
 
 - Default (`service`): long-running process, stays alive
 - `type: oneshot`: runs once then exits
 
-### exec
+### command
 
-CMD override in exec form (docker processes only). Mutually exclusive with `command` on docker processes.
+Use a list to pass arguments directly on host and container services. Compose interpolates each item without splitting it.
+
+Host strings require Bash on `PATH` and run with `bash -c`. Container strings split on whitespace.
 
 ```yaml
 seed:
   docker:
     image: app
-  exec: ["sh", "-c", "./tasks admin-user && ./tasks seed"]
+  command: ["sh", "-c", "./tasks admin-user && ./tasks seed"]
 ```
+
+Use `"...${VAR}"` as a whole list item to spread a JSON array of strings into separate arguments. This Compose extension works for host and container commands without a shell. For example, `[pnpm, exec, playwright, test, "...${PLAYWRIGHT_ARGS}"]` accepts `'["--grep", "can save"]'` or `'[]'`.
 
 ## Docker Processes
 
-THE docker processes SHALL use `build` + `dockerfile` instead of pre-built images:
+Use `build.context` and `build.dockerfile` for project images. Use `image` with a pinned tag for upstream dependencies:
 
 ```yaml
 app:
   docker:
-    build: .
-    dockerfile: Dockerfile.server
+    build:
+      context: .
+      dockerfile: Dockerfile.server
 ```
 
 THE docker processes MAY reference another process's image by name:
@@ -214,79 +144,111 @@ THE docker processes MAY mount volumes:
 ```yaml
 playwright:
   docker:
-    build: .
-    dockerfile: Dockerfile.playwright
-    volumes:
-      - "./test-results:/app/test-results"
+    build:
+      context: .
+      dockerfile: Dockerfile.playwright
+    run:
+      volume:
+        - "./test-results:/app/test-results"
 ```
 
-## Build Args
+## Container Init
 
-THE docker processes MAY specify explicit `build_args` passed as `--build-arg` to `docker build`:
+Set `docker.run.init: true` for file watchers or other processes that need signal forwarding and child reaping:
 
 ```yaml
 app:
   docker:
-    build: .
-    build_args:
-      NODE_VERSION: "22"
-      ENV: "development"
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    run:
+      init: true
 ```
 
-WHEN `build_args` is omitted, all resolved env vars (inline `env`, `env_file`, global `--env-file`) are forwarded as `--build-arg`.
+Passes `--init=true` to Docker or Podman.
+
+## Build Args
+
+THE docker processes MAY specify `docker.build.args` as a map of Docker build arguments:
+
+```yaml
+app:
+  docker:
+    build:
+      context: .
+      args:
+        NODE_VERSION: "${NODE_VERSION}"
+        ENV: "development"
+```
+
+Declare each build argument explicitly. Omit `docker.build.args` or use `args: {}` to pass none.
+
+Use a map to interpolate Compose values or a list of `KEY=value` entries and bare names. The build CLI reads bare names from its launching environment.
+
+## CLI Flags
+
+Use `docker.run` for extra Docker or Podman run flags. Use long flag names without `--`. `docker.build.dockerfile` selects the file passed to `--file`.
+
+- Scalars become `--flag=value`.
+- Lists repeat the flag.
+- `docker.build.args` uses `--build-arg`.
+- Maps for `args` and `label` produce `--flag=KEY=value`.
+- Use `docker.stop_timeout_secs` for Compose shutdown timing.
+- See `compose --help` for orchestration settings.
 
 ## Variable Interpolation
 
-All string values support `${VAR}` interpolation. Variables resolve from: inline `env`, `env_file`, `--env-file`, and host environment. Undefined variables stay literal.
+Use top-level `env_file` for shared defaults. When launching from Bash, CLI `--env-file` also accepts process substitution (`<(...)`).
+
+Use top-level `sops_file` for shared encrypted runtime values. Use service `sops_file` to scope encrypted values to one service. Compose runs `sops` from `PATH` and decrypts in memory.
+
+Runtime precedence, highest first: service `environment` > service `sops_file` > service `env_file` > CLI `--env-file` > top-level `sops_file` > top-level `env_file` > launching environment.
+
+Build settings and `docker.image` interpolation skip both `sops_file` layers. Undefined variables stay literal.
 
 THE string values SHALL use `${VAR}` syntax (not `$VAR`) for compose-level interpolation.
 
-Interpolation applies to: `command`, `exec`, `ports`, `volumes`, `health.command`, `health.exec`.
+Interpolation applies to `command` strings and list items, health commands, `environment` values, `docker.image`, `docker.build.context`, `docker.build.dockerfile`, build and run flag values, and `healthcheck.test` arguments.
 
 ```yaml
-processes:
+services:
   api:
     docker:
-      build: .
-      ports:
-        - "${API_PORT}:${API_PORT}"
-    env:
+      build:
+        context: .
+      run:
+        publish:
+          - "${API_PORT}:${API_PORT}"
+    environment:
       API_PORT: "8000"
     command: "uvicorn app:app --port ${API_PORT}"
-    health:
-      exec: ["curl", "--fail", "http://localhost:${API_PORT}/health"]
+    healthcheck:
+      test: ["curl", "--fail", "http://localhost:${API_PORT}/health"]
       interval_secs: 2
       timeout_secs: 15
 ```
 
 ## Health Checks
 
-THE health checks SHALL use `command` for shell commands:
+Name the shell explicitly when the probe needs shell syntax:
 
 ```yaml
-health:
-  command: "pg_isready --username=${POSTGRES_USER}"
+healthcheck:
+  test: [sh, -c, "pg_isready --username=${POSTGRES_USER}"]
   interval_secs: 2
   timeout_secs: 30
 ```
 
-THE health checks MAY use `exec` for non-shell execution:
+Use a plain argument list to run without a shell:
 
 ```yaml
-health:
-  exec: ["curl", "--fail", "http://localhost:${APP_PORT}/health"]
+healthcheck:
+  test: ["curl", "--fail", "http://localhost:${APP_PORT}/health"]
   interval_secs: 1
   timeout_secs: 30
 ```
 
 ## Justfile Recipes
 
-```just
-compose-dev:
-  compose up --config compose.dev.yaml
-
-playwright *ARGS='':
-  PLAYWRIGHT_ARGS="{{ARGS}}" compose run \
-    --config compose.playwright.yaml \
-    --env-file <(just sops-decrypt-test)
-```
+Use the [justfile](files/justfile) to wrap the workflows. Pass Playwright arguments as a JSON array: `just playwright '["--grep", "can save"]'`.

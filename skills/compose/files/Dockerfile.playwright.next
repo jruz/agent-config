@@ -1,0 +1,13 @@
+FROM registry.jruz.io/playwright:1.64.0-24.21.0
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile --ignore-scripts
+
+COPY playwright.config.ts ./
+COPY playwright/ playwright/
+COPY scripts/ scripts/
+
+CMD ["pnpm", "exec", "playwright", "test"]

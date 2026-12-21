@@ -7,7 +7,8 @@ compose-db *ARGS='':
 compose-test:
   compose run --config compose.test.yaml
 
-playwright *ARGS='':
-  PLAYWRIGHT_ARGS="{{ARGS}}" compose run \
+playwright ARGS='[]':
+  mkdir -p playwright/screenshots test-results
+  PLAYWRIGHT_ARGS={{ quote(ARGS) }} compose run \
     --config compose.playwright.yaml \
     --env-file <(just sops-decrypt-test)

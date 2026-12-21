@@ -1,0 +1,36 @@
+runtime: podman
+
+services:
+  web:
+    docker:
+      build:
+        context: .
+        dockerfile: Dockerfile
+    environment:
+      APP_PORT: "3000"
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+    healthcheck:
+      test:
+        [
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/').then(response => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))",
+        ]
+      interval_secs: 2
+      timeout_secs: 30
+
+  playwright:
+    docker:
+      build:
+        context: .
+        dockerfile: Dockerfile.playwright
+      run:
+        volume:
+          - "./playwright/screenshots:/app/playwright/screenshots"
+          - "./test-results:/app/test-results"
+    command: ["pnpm", "exec", "playwright", "test", "...${PLAYWRIGHT_ARGS}"]
+    environment:
+      APP_HOSTNAME: "web"
+      PORT: "3000"
+    depends_on: [web]
