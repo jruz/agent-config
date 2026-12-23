@@ -4,17 +4,11 @@
     "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"
   },
-  "includeGitInstructions": false,
-  "deniedMcpServers": [
-    { "serverName": "claude.ai Claude Docs" },
-    { "serverName": "claude.ai Gmail" },
-    { "serverName": "claude.ai Google Calendar" },
-    { "serverName": "claude.ai Google Drive" }
-  ],
   "attribution": {
     "commit": "",
     "pr": ""
   },
+  "includeGitInstructions": false,
   "permissions": {
     "allow": [
       "Bash(arp:*)",
@@ -216,6 +210,20 @@
     "defaultMode": "auto"
   },
   "model": "opus",
+  "deniedMcpServers": [
+    {
+      "serverName": "claude.ai Claude Docs"
+    },
+    {
+      "serverName": "claude.ai Gmail"
+    },
+    {
+      "serverName": "claude.ai Google Calendar"
+    },
+    {
+      "serverName": "claude.ai Google Drive"
+    }
+  ],
   "hooks": {
     "SessionStart": [
       {
@@ -306,6 +314,7 @@
       }
     ]
   },
+  "enableWorkflows": true,
   "statusLine": {
     "type": "command",
     "command": "~/.nix-profile/bin/claude-statusline"
@@ -316,12 +325,17 @@
   "spinnerTipsEnabled": false,
   "spinnerVerbs": {
     "mode": "replace",
-    "verbs": ["Thinking"]
+    "verbs": [
+      "Thinking"
+    ]
   },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high"
     }
   },
   "promptSuggestionEnabled": false,
@@ -338,6 +352,5 @@
   "showTurnDuration": false,
   "terminalProgressBarEnabled": false,
   "crossSessionInbound": "accept",
-  "skipAutoPermissionPrompt": true,
-  "enableWorkflows": true
+  "skipAutoPermissionPrompt": true
 }
