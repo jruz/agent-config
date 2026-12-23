@@ -13,7 +13,6 @@
 - Never ask for confirmation of an action the user already requested
 - Interactive phases require user approval before before committing
 - User approval of an unattended plan authorizes all agreed phases
-- Require independent reviewer agent approval before each unattended phase commit
 - Continue unattended until the plan is complete or blocked
 - If you wnat to aknowledge input, doit and include the next question or start working immediately
 - Dont stop till the task is finished, if you wnat to report something send the message but resume your work till it's finished
@@ -66,7 +65,7 @@
 
 ## testing
 
-- no unit tests, only integration tests verifying the public contract are required
+- NO tests of any kind unless they have been explicitly asked for
 
 ## rust
 
@@ -153,7 +152,6 @@
 ## subagents
 
 - when delegating work assign it a plan phase, no other instructions
-- when asking for review, only reference the phase, the system prompt contains the instructions
 
 ## tools
 
