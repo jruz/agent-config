@@ -1,6 +1,6 @@
 ---
 name: template
-description: Create and sync repositories with template-sync. Use when creating Rust or TypeScript projects, checking template drift, pulling synced files, or resolving REVIEW diffs.
+description: Create and sync repositories with template-sync. Use when creating Rust, TypeScript or macOS projects, checking template drift, pulling synced files, or resolving REVIEW diffs.
 ---
 
 # Template Sync
@@ -68,6 +68,9 @@ template-sync new --owner jruz --template rust --visibility private \
 
 - Use the current folder name as the repository name.
 - Use `--template typescript` for TypeScript.
+- Use `--template mac --app-name MacLauncher --bundle-id io.jruz.mac-launcher` for macOS.
+- Require explicit app names and bundle IDs for Mac projects.
+- Include the app name and bundle ID in the creation approval for Mac projects.
 - Pass empty strings for an intentionally blank description or topics.
 - On failure inspect the local checkout and remote before retrying.
 
