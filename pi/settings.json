@@ -6,7 +6,7 @@
     "enabled": false
   },
   "enabledModels": [
-    "openai-codex/gpt-6.3-astra:medium",
+    "openai-codex/gpt-6.3-astra:high",
     "openai-codex/gpt-6.1-sol:medium",
     "openai-codex/gpt-6.1-terra:high",
     "anthropic/claude-opus-5-6:medium",
