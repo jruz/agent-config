@@ -2,11 +2,13 @@
   "worker": {
     "provider": "openai-codex",
     "model": "gpt-6.3-astra",
-    "thinkingLevel": "medium"
+    "thinkingLevel": "medium",
+    "fast": true
   },
   "reviewer": {
     "provider": "openai-codex",
     "model": "gpt-6.3-astra",
-    "thinkingLevel": "medium"
+    "thinkingLevel": "medium",
+    "fast": false
   }
 }
