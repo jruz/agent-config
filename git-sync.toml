@@ -5,6 +5,10 @@ paths = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
 command = "just ts::install"
 
 [[actions]]
+paths = ["agy/**"]
+command = "just link-agy"
+
+[[actions]]
 paths = ["pi/**"]
 command = "just link-pi"
 
