@@ -1,0 +1,17 @@
+{
+  "colorScheme": "tokyo night",
+  "model": "Gemini Neon (Medium)",
+  "notifications": true,
+  "runningLightSpeed": "off",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "trustedWorkspaces": [
+    "/home/jruz/dev/dotfiles",
+    "/home/jruz/dev/projects/code-quality",
+    "/home/jruz/dev/projects/agent-config",
+    "/home/jruz/dev/projects/agent-sessions",
+    "/home/jruz/dev/projects/agent-tool-check"
+  ],
+  "usageIndicators": ["context", "quota", "reset"],
+  "verbosity": "low"
+}

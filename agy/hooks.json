@@ -1,0 +1,28 @@
+{
+  "agent-config": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.gemini/config/hooks/on_tool agy"
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "~/.gemini/config/hooks/on_input"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "~/.gemini/config/hooks/on_stop",
+        "timeout": 300
+      }
+    ]
+  }
+}

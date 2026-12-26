@@ -40,9 +40,20 @@ ci-check:
     woodpecker-cli lint .woodpecker/
 
 link:
+    just link-agy
     just link-codex
     just link-claude
     just link-pi
+
+link-agy:
+    mkdir --parents ~/.gemini/config ~/.gemini/antigravity-cli
+    ln -sfnT {{ root }}/hooks ~/.gemini/config/hooks
+    ln -sfnT {{ root }}/agy/config.json ~/.gemini/config/config.json
+    ln -sfnT {{ root }}/agy/hooks.json ~/.gemini/config/hooks.json
+    ln -sfnT {{ root }}/agy/mcp_config.json ~/.gemini/config/mcp_config.json
+    ln -sfnT {{ root }}/agy/settings.json ~/.gemini/antigravity-cli/settings.json
+    ln -sfnT {{ root }}/skills ~/.gemini/config/skills
+    ln -sfnT {{ root }}/global/AGENTS.md ~/.gemini/config/AGENTS.md
 
 link-pi:
     stow --target ~/.pi/agent pi
