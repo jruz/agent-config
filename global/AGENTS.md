@@ -21,6 +21,13 @@
 - when using messenger keep the messages to a minimum to not waste usage
 - never create docs
 
+## subagents
+
+- Subagents do not inherit the global `AGENTS.md`.
+- Each role has its own system prompt:
+  - Worker: `~/dev/projects/agent-config/system-prompts/worker.md`
+  - Reviewer: `~/dev/projects/agent-config/system-prompts/reviewer.md`
+
 ## environment and secrets
 
 - Never inspect or expose plaintext secrets or dump environment variables
