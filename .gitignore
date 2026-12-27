@@ -30,5 +30,6 @@ todos/
 .lsp/.cache
 skills/.system
 skills/.trash/
+/skills/agent-sessions/SKILL.md
 skills/synced
 /.logs
