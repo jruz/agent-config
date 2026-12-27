@@ -149,10 +149,6 @@
 - if need to add phases for current work shift the uncompleted phases
 - when user writes p: <issue>, means add that topic to the plan
 
-## subagents
-
-- when delegating work assign it a plan phase, no other instructions
-
 ## tools
 
 - if there's a flake it's probably loaded already with .envrc and the tools you have access to are defined there
@@ -160,11 +156,9 @@
 - Prefer `codemode` for two or more independent reads or searches
 - Use `Promise.allSettled` to preserve successful results and report failed calls
 - Return only relevant excerpts with file paths and line numbers
-- Use `background.start_batch` for independent finite jobs
-- Set `notify_on_exit: true` for single finite background jobs
-- Wait for completion notifications before checking background job results
-- Never poll background jobs for status, you will get notified automatically
-- `just playwright`, `just watch`, and `just install` must run in the background
+- Group independent commands in one `background_start` call.
+- Wait for background completion messages instead of using `sleep`.
+- `just playwright`, `just watch`, `just install`, and `git push` must run in the background
 - `just playwright` only run it at the end of a phase to save time
 - Verify the flake builds after changing it
 - Ask the user to reload the shell to make updated tools available

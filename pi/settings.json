@@ -24,6 +24,7 @@
     "~/dev/projects/pi-extensions/extensions/clear.ts",
     "~/dev/projects/pi-extensions/extensions/codex-account-swap.ts",
     "~/dev/projects/pi-extensions/extensions/codex-models/index.ts",
+    "~/dev/projects/pi-extensions/extensions/sessions.ts",
     "~/dev/projects/pi-extensions/extensions/context-handoff.ts",
     "~/dev/projects/pi-extensions/extensions/deepseek/index.ts",
     "~/dev/projects/pi-extensions/extensions/subagents/index.ts",

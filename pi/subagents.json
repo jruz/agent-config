@@ -3,12 +3,14 @@
     "provider": "openai-codex",
     "model": "gpt-6.3-astra",
     "thinkingLevel": "medium",
-    "fast": true
+    "fast": true,
+    "system-prompt": "system-prompts/worker.md"
   },
   "reviewer": {
     "provider": "openai-codex",
     "model": "gpt-6.3-astra",
     "thinkingLevel": "medium",
-    "fast": false
+    "fast": true,
+    "system-prompt": "system-prompts/reviewer.md"
   }
 }
